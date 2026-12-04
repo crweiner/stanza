@@ -3,10 +3,6 @@ import { store, getContext, getElement } from '@wordpress/interactivity';
 const FOCUSABLE =
 	'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
-function rootOf( el ) {
-	return el.closest( '[data-wp-interactive="stanza/navDrawer"]' );
-}
-
 function isFocusable( el ) {
 	return (
 		el.tabIndex >= 0 &&
@@ -43,7 +39,7 @@ const { actions } = store( 'stanza/navDrawer', {
 			if ( 'Tab' !== event.key ) {
 				return;
 			}
-			const overlay = rootOf( getElement().ref ).querySelector(
+			const overlay = getElement().ref.querySelector(
 				'.stanza-nav-drawer__overlay'
 			);
 			const items = Array.from( overlay.querySelectorAll( FOCUSABLE ) ).filter(

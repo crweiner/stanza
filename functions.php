@@ -69,7 +69,6 @@ function stanza_block_styles() {
 }
 add_action( 'init', 'stanza_block_styles' );
 
-/** Frame small source images at their native width instead of enlarging them. */
 function stanza_frame_small_featured_images( $content, $parsed_block, $instance ) {
 	$post_id = isset( $instance->context['postId'] ) ? $instance->context['postId'] : 0;
 	$metadata = wp_get_attachment_metadata( get_post_thumbnail_id( $post_id ) );
