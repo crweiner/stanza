@@ -337,6 +337,12 @@
 			}
 		},
 		"blocks": {
+			"core/query-title": {
+				"css": "&{overflow-wrap:anywhere}"
+			},
+			"core/search": {
+				"css": "& .wp-block-search__input::placeholder{color:var(--wp--preset--color--tertiary-text);opacity:1}"
+			},
 			"core/button": {
 				"css": "&{white-space:nowrap}",
 				"variations": {

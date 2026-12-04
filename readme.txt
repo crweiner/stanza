@@ -3,7 +3,7 @@ Contributors: crweiner
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.3
+Stable tag: 2.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -65,6 +65,9 @@ No. Stanza styles the core Code block, but syntax highlighting, copy buttons, an
 Stanza does not include tracking or analytics. The color mode toggle stores a local browser preference in localStorage under the key `stanza-color-mode`; this value is not sent to the site owner or any third party by the theme.
 
 == Changelog ==
+
+= 2.0.4 =
+* Keep long search titles within narrow screens and make search hints readable in dark mode.
 
 = 2.0.3 =
 * Fixed mobile drawer focus containment, background inertness and desktop resize cleanup.

@@ -56,6 +56,10 @@ always-dark/imagery surfaces (per `blueprint/04-color-modes.md`).
 | parallax-card/style.css | 85 | Positioning stack (media/scrim/body), parallax headroom (116% img), white type, white-outline chips for the on-image context, imageless petrol fallback, mobile padding step-down. |
 | nav-drawer/style.css | 151 | Toggle (44px target), `display:none` swap at 768px (replaces v1's ~45-rule `!important` mobile block), full-screen always-dark scrollable overlay (accent gradient via `color-mix`, `overscroll-behavior:contain`), 44px close circle raised above core's `z-index:1` nav links and offset below the admin bar (the overlay header's stacking context sits under the admin bar's z-index, so the drawer is offset rather than fighting it — matching core's nav-overlay approach), admin-bar offsets, big-type nav rows with hairlines and `→` markers, inline dark submenu expansion with 44px circular disclosure toggles (overriding the desktop flyout panel inside the drawer), reduced-motion-gated transition. |
 
+## Native block CSS in theme.json
+
+`core/query-title` wraps long unbroken search terms with `overflow-wrap:anywhere`. `core/search` gives placeholders the existing contrast-tested tertiary-text preset with full opacity in both color modes. These native block-scoped styles require no additional stylesheet or global selector.
+
 ## Block style variations registered (CSS lives in the files above)
 
 `core/group`: `card-classic`, `project-card` · `core/paragraph`: `kicker` ·
