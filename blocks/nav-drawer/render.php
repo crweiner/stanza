@@ -32,11 +32,12 @@ $stanza_overlay_id = wp_unique_id( 'stanza-nav-drawer-' );
 		id="<?php echo esc_attr( $stanza_overlay_id ); ?>"
 		class="stanza-nav-drawer__overlay"
 		role="dialog"
-		aria-modal="true"
+		aria-modal="false"
 		aria-label="<?php esc_attr_e( 'Menu', 'stanza' ); ?>"
 		inert
 		data-wp-class--is-open="context.open"
 		data-wp-bind--inert="!context.open"
+		data-wp-bind--aria-modal="context.open"
 		data-wp-on--click="actions.onOverlayClick"
 	>
 		<button
