@@ -4,7 +4,7 @@ Every selector shipped outside `theme.json`, per the build contract
 (`blueprint/02-css-disposition.md`). Everything else in the theme is theme.json
 presets/styles, block supports carried in markup, or block style variations.
 
-**Totals: 863 non-blank lines across 14 files** (36 of which are the
+**Totals: 882 non-blank lines across 15 files** (36 of which are the
 explicit `:focus-visible`/`:focus-within` accent rings on every custom
 interactive control — the handoff's "visible focus everywhere" floor) (WPCS one-declaration-per-line
 formatting, selectors and braces included), vs **2,544 lines in v1** — a 76%
@@ -42,6 +42,7 @@ always-dark/imagery surfaces (per `blueprint/04-color-modes.md`).
 | core-post-content.css | 41 | Inline-code chips (`color-mix` accent tint) + `stanza-page-links` multipage nav (markup from the `wp_link_pages` filter). |
 | core-search.css | 27 | `is-style-pill` input + embedded accent button. |
 | core-post-comments-form.css | 26 | Comment form inputs + pill submit (no block supports for form internals). |
+| core-post-featured-image.css | 20 | Source-limited images use a centered surface frame and their real intrinsic width; three important declarations override core inline image sizing. |
 | core-post-title.css | 6 | Title-link hover opacity (v1's hover signal). |
 | core-loginout.css | 27 | Outline-button look for the Log in link + overlay-header white variant. |
 | core-paragraph.css | 10 | `is-style-kicker` accent pill label. |

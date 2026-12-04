@@ -1,0 +1,21 @@
+.wp-block-post-featured-image.is-source-limited {
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	padding: var(--wp--preset--spacing--60);
+	background: var(--wp--preset--color--surface);
+}
+
+.wp-block-post-featured-image.is-source-limited > a {
+	display: grid;
+	place-items: center;
+	width: 100%;
+}
+
+/* Core writes image width and aspect ratio inline; preserve the small original. */
+.wp-block-post-featured-image.is-source-limited img {
+	width: min(100%, var(--stanza-image-source-width)) !important;
+	height: auto !important;
+	aspect-ratio: auto !important;
+	object-fit: contain;
+}
