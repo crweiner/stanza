@@ -6,6 +6,17 @@
 	box-shadow: var(--wp--preset--shadow--lift);
 }
 
+.wp-block-navigation.stanza-desktop-nav .wp-block-navigation__submenu-icon,
+footer .wp-block-navigation .wp-block-navigation__submenu-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 24px;
+	min-height: 24px;
+	margin-inline-start: 8px;
+	padding: 0;
+}
+
 .wp-block-navigation .wp-block-navigation-item.wp-block-navigation-item:is(:hover, :focus-within) > .wp-block-navigation__submenu-container {
 	min-width: 260px;
 	padding: 10px;

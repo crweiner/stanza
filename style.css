@@ -9,9 +9,9 @@ Author: Chandler Weiner
 Author URI: https://chandlerweiner.com/aboutme
 Description: A minimal personal block theme. Big confident typography on a calm canvas. v2 expresses the entire design through theme.json presets, block supports, block style variations, and four build-less custom blocks.
 Requires at least: 6.7
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Version: 2.0.2
+Version: 2.0.4
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: stanza
@@ -31,8 +31,8 @@ Tags: blog, one-column, custom-colors, custom-logo, editor-style, featured-image
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 36px;
-	height: 36px;
+	width: 48px;
+	height: 48px;
 	border: 0;
 	border-radius: 50%;
 	background: transparent;

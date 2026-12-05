@@ -63,10 +63,28 @@ function stanza_block_styles() {
 	stanza_block_style_sheet( 'core/search', 'assets/css/blocks/core-search.css' );
 	stanza_block_style_sheet( 'core/post-comments-form', 'assets/css/blocks/core-post-comments-form.css' );
 	stanza_block_style_sheet( 'core/post-title', 'assets/css/blocks/core-post-title.css' );
+	stanza_block_style_sheet( 'core/post-featured-image', 'assets/css/blocks/core-post-featured-image.css' );
 	stanza_block_style_sheet( 'core/loginout', 'assets/css/blocks/core-loginout.css' );
 	stanza_block_style_sheet( 'core/paragraph', 'assets/css/blocks/core-paragraph.css' );
 }
 add_action( 'init', 'stanza_block_styles' );
+
+function stanza_frame_small_featured_images( $content, $parsed_block, $instance ) {
+	$post_id = isset( $instance->context['postId'] ) ? $instance->context['postId'] : 0;
+	$metadata = wp_get_attachment_metadata( get_post_thumbnail_id( $post_id ) );
+	$width = isset( $metadata['width'] ) ? (int) $metadata['width'] : 0;
+	if ( ! $width || $width > 512 ) {
+		return $content;
+	}
+	$html = new WP_HTML_Tag_Processor( $content );
+	if ( $html->next_tag( 'FIGURE' ) ) {
+		$html->add_class( 'is-source-limited' );
+		$style = rtrim( (string) $html->get_attribute( 'style' ), ';' );
+		$html->set_attribute( 'style', $style . ';--stanza-image-source-width:' . $width . 'px' );
+	}
+	return $html->get_updated_html();
+}
+add_filter( 'render_block_core/post-featured-image', 'stanza_frame_small_featured_images', 10, 3 );
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Block style variations. CSS for each lives in the matching per-block file.

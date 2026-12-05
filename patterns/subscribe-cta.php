@@ -11,8 +11,8 @@
 ?>
 <!-- wp:group {"tagName":"section","anchor":"subscribe","align":"wide","backgroundColor":"surface","style":{"spacing":{"padding":{"top":"var:preset|spacing|160","right":"var:preset|spacing|160","bottom":"var:preset|spacing|160","left":"var:preset|spacing|160"},"blockGap":"var:preset|spacing|40"}},"layout":{"type":"constrained","justifyContent":"left"}} -->
 <section id="subscribe" class="wp-block-group alignwide has-surface-background-color has-background" style="padding-top:var(--wp--preset--spacing--160);padding-right:var(--wp--preset--spacing--160);padding-bottom:var(--wp--preset--spacing--160);padding-left:var(--wp--preset--spacing--160)">
-	<!-- wp:heading {"level":3} -->
-	<h3 class="wp-block-heading">Get the next essay in your inbox</h3>
+	<!-- wp:heading {"level":2,"fontSize":"heading-3","style":{"typography":{"lineHeight":"var(--wp--custom--line-height--snug)"}}} -->
+	<h2 class="wp-block-heading has-heading-3-font-size" style="line-height:var(--wp--custom--line-height--snug)">Get the next essay in your inbox</h2>
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph {"textColor":"secondary-text"} -->

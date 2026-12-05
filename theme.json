@@ -26,10 +26,11 @@
 				{ "name": "Background", "slug": "background", "color": "light-dark(#ffffff, #15171a)" },
 				{ "name": "Foreground", "slug": "foreground", "color": "light-dark(#15171a, #ffffff)" },
 				{ "name": "Secondary text", "slug": "secondary-text", "color": "light-dark(#394047, rgba(255,255,255,0.86))" },
-				{ "name": "Tertiary text", "slug": "tertiary-text", "color": "light-dark(rgba(0,0,0,0.48), rgba(255,255,255,0.64))" },
+				{ "name": "Tertiary text", "slug": "tertiary-text", "color": "light-dark(rgba(0,0,0,0.60), rgba(255,255,255,0.64))" },
 				{ "name": "Surface", "slug": "surface", "color": "light-dark(#f1f3f4, rgba(255,255,255,0.06))" },
 				{ "name": "Border", "slug": "border", "color": "light-dark(rgba(0,0,0,0.08), rgba(255,255,255,0.2))" },
 				{ "name": "Brand accent", "slug": "brand-accent", "color": "#f49200" },
+				{ "name": "Accent text", "slug": "accent-text", "color": "light-dark(#8a5200, #ffbb55)" },
 				{ "name": "White", "slug": "white", "color": "#ffffff" },
 				{ "name": "Clay", "slug": "tag-clay", "color": "#b05c2e" },
 				{ "name": "Mustard", "slug": "tag-mustard", "color": "#b0871f" },
@@ -336,6 +337,12 @@
 			}
 		},
 		"blocks": {
+			"core/query-title": {
+				"css": "&{overflow-wrap:anywhere}"
+			},
+			"core/search": {
+				"css": "& .wp-block-search__input::placeholder{color:var(--wp--preset--color--tertiary-text);opacity:1}"
+			},
 			"core/button": {
 				"css": "&{white-space:nowrap}",
 				"variations": {

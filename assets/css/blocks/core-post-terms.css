@@ -1,5 +1,5 @@
 .taxonomy-category a {
-	--stanza-category-accent: var(--wp--preset--color--brand-accent);
+	--stanza-category-accent: var(--wp--preset--color--accent-text);
 	display: inline-flex;
 	align-items: center;
 	width: fit-content;
@@ -21,7 +21,7 @@
 .taxonomy-category .stanza-category-featured,
 .taxonomy-category a[href*="/category/essays/"],
 .taxonomy-category .stanza-category-essays {
-	--stanza-category-accent: var(--wp--preset--color--brand-accent);
+	--stanza-category-accent: var(--wp--preset--color--accent-text);
 }
 
 .taxonomy-category a[href*="/category/members/"],
