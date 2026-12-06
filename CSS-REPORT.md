@@ -42,7 +42,7 @@ always-dark/imagery surfaces (per `blueprint/04-color-modes.md`).
 | core-post-content.css | 41 | Inline-code chips (`color-mix` accent tint) + `stanza-page-links` multipage nav (markup from the `wp_link_pages` filter). |
 | core-search.css | 27 | `is-style-pill` input + embedded accent button. |
 | core-post-comments-form.css | 26 | Comment form inputs + pill submit (no block supports for form internals). |
-| core-post-featured-image.css | 20 | Source-limited images use a centered surface frame and their real intrinsic width; three important declarations override core inline image sizing. |
+| core-post-featured-image.css | 36 | Source-limited images use a centered surface frame and their real intrinsic width and ratio; important declarations override core inline image sizing. The ratio stays explicit because lazy `sizes="auto"` images get size containment and would otherwise take WordPress's 3000×1500 placeholder size. Ratio-locked frames (feed cards) keep the block's aspect ratio and fit the image inside it with container units, never enlarging it. |
 | core-post-title.css | 6 | Title-link hover opacity (v1's hover signal). |
 | core-loginout.css | 27 | Outline-button look for the Log in link + overlay-header white variant. |
 | core-paragraph.css | 10 | `is-style-kicker` accent pill label. |

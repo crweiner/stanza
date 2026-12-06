@@ -20,5 +20,12 @@ foreach ( array( 25 => true, 26 => true, 29 => false ) as $post_id => $limited )
 	if ( $limited && false === strpos( $html, '--stanza-image-source-width:' ) ) {
 		throw new RuntimeException( 'The frame lacks the real source width.' );
 	}
+	// Without an explicit ratio, lazy images (sizes="auto") stretch to 1500px tall.
+	if ( $limited && false === strpos( $html, '--stanza-image-source-ratio:' ) ) {
+		throw new RuntimeException( 'The frame lacks the real source ratio.' );
+	}
+	if ( $limited && ( false === strpos( $html, 'has-frame-ratio' ) || false === strpos( $html, '--stanza-frame-ratio:16/9' ) ) ) {
+		throw new RuntimeException( 'The frame lost the block aspect ratio.' );
+	}
 	echo 'PASS featured image ' . $post_id . PHP_EOL;
 }

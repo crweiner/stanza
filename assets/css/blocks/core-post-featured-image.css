@@ -12,10 +12,25 @@
 	width: 100%;
 }
 
-/* Core writes image width and aspect ratio inline; preserve the small original. */
+/*
+ * Core writes image width and aspect ratio inline; preserve the small original.
+ * The ratio must stay explicit: lazy images carry sizes="auto", which gives
+ * them size containment, so `aspect-ratio: auto` would fall back to WordPress's
+ * 3000x1500 contain-intrinsic-size and stretch the image to 1500px tall.
+ */
 .wp-block-post-featured-image.is-source-limited img {
 	width: min(100%, var(--stanza-image-source-width)) !important;
 	height: auto !important;
-	aspect-ratio: auto !important;
+	aspect-ratio: var(--stanza-image-source-ratio) !important;
 	object-fit: contain;
+}
+
+/* In a ratio-locked feed card the frame matches its neighbours; the image never grows past its source. */
+.wp-block-post-featured-image.is-source-limited.has-frame-ratio {
+	aspect-ratio: var(--stanza-frame-ratio);
+	container-type: size;
+}
+
+.wp-block-post-featured-image.is-source-limited.has-frame-ratio img {
+	width: min(100cqw, var(--stanza-image-source-width), 100cqh * var(--stanza-image-source-ratio)) !important;
 }

@@ -73,14 +73,23 @@ function stanza_frame_small_featured_images( $content, $parsed_block, $instance 
 	$post_id = isset( $instance->context['postId'] ) ? $instance->context['postId'] : 0;
 	$metadata = wp_get_attachment_metadata( get_post_thumbnail_id( $post_id ) );
 	$width = isset( $metadata['width'] ) ? (int) $metadata['width'] : 0;
-	if ( ! $width || $width > 512 ) {
+	$height = isset( $metadata['height'] ) ? (int) $metadata['height'] : 0;
+	if ( ! $width || ! $height || $width > 512 ) {
 		return $content;
 	}
 	$html = new WP_HTML_Tag_Processor( $content );
 	if ( $html->next_tag( 'FIGURE' ) ) {
 		$html->add_class( 'is-source-limited' );
+		$vars = '--stanza-image-source-width:' . $width . 'px;--stanza-image-source-ratio:' . round( $width / $height, 4 );
+		// Lazy images get sizes="auto", which applies size containment and
+		// erases their intrinsic ratio; the frame keeps the block's ratio.
+		$ratio = isset( $parsed_block['attrs']['aspectRatio'] ) ? (string) $parsed_block['attrs']['aspectRatio'] : '';
+		if ( preg_match( '#^\d+(\.\d+)?(\s*/\s*\d+(\.\d+)?)?$#', $ratio ) ) {
+			$html->add_class( 'has-frame-ratio' );
+			$vars .= ';--stanza-frame-ratio:' . $ratio;
+		}
 		$style = rtrim( (string) $html->get_attribute( 'style' ), ';' );
-		$html->set_attribute( 'style', $style . ';--stanza-image-source-width:' . $width . 'px' );
+		$html->set_attribute( 'style', ltrim( $style . ';' . $vars, ';' ) );
 	}
 	return $html->get_updated_html();
 }
