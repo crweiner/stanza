@@ -28,8 +28,8 @@ $stanza_project_cards = array(
 		<?php foreach ( $stanza_project_cards as $stanza_card ) : list( $stanza_accent, $stanza_eyebrow, $stanza_title, $stanza_body ) = $stanza_card; ?>
 		<!-- wp:group {"tagName":"article","className":"is-style-project-card","backgroundColor":"surface","style":{"border":{"top":{"color":"var:preset|color|<?php echo esc_attr( $stanza_accent ); ?>","width":"4px","style":"solid"}},"spacing":{"padding":{"top":"var:preset|spacing|80","right":"var:preset|spacing|80","bottom":"var:preset|spacing|80","left":"var:preset|spacing|80"}}},"layout":{"type":"default"}} -->
 		<article class="wp-block-group is-style-project-card has-surface-background-color has-background" style="border-top-color:var(--wp--preset--color--<?php echo esc_attr( $stanza_accent ); ?>);border-top-style:solid;border-top-width:4px;padding-top:var(--wp--preset--spacing--80);padding-right:var(--wp--preset--spacing--80);padding-bottom:var(--wp--preset--spacing--80);padding-left:var(--wp--preset--spacing--80)">
-			<!-- wp:paragraph {"textColor":"brand-accent","fontSize":"meta","fontFamily":"jetbrains-mono","style":{"typography":{"fontWeight":"700"}}} -->
-			<p class="has-brand-accent-color has-text-color has-jetbrains-mono-font-family has-meta-font-size" style="font-weight:700"><?php echo esc_html( $stanza_eyebrow ); ?></p>
+			<!-- wp:paragraph {"textColor":"accent-text","fontSize":"meta","fontFamily":"jetbrains-mono","style":{"typography":{"fontWeight":"700"}}} -->
+			<p class="has-accent-text-color has-text-color has-jetbrains-mono-font-family has-meta-font-size" style="font-weight:700"><?php echo esc_html( $stanza_eyebrow ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:heading {"level":3,"fontSize":"heading-4"} -->

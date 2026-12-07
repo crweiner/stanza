@@ -24,6 +24,6 @@
 
 .wp-block-post-comments-form input:focus-visible,
 .wp-block-post-comments-form textarea:focus-visible {
-	outline: 2px solid var(--wp--preset--color--brand-accent);
+	outline: 2px solid var(--wp--custom--focus);
 	outline-offset: 2px;
 }

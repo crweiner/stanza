@@ -22,7 +22,7 @@
 
 				<!-- wp:group {"textColor":"tertiary-text","fontSize":"meta","style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
 				<div class="wp-block-group has-tertiary-text-color has-text-color has-meta-font-size">
-					<!-- wp:post-date {"isLink":true} /-->
+					<!-- wp:post-date /-->
 					<!-- wp:post-terms {"term":"category"} /-->
 				</div>
 				<!-- /wp:group -->

@@ -3,7 +3,7 @@ Contributors: crweiner
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.5
+Stable tag: 2.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -65,6 +65,14 @@ No. Stanza styles the core Code block, but syntax highlighting, copy buttons, an
 Stanza does not include tracking or analytics. The color mode toggle stores a local browser preference in localStorage under the key `stanza-color-mode`; this value is not sent to the site owner or any third party by the theme.
 
 == Changelog ==
+
+= 2.0.6 =
+* Focus outlines on links, buttons, search, comments, the colour-mode toggle and the menu now meet 3:1 contrast in light mode; they stay bright orange on photos and in the open menu.
+* Project labels use the readable accent-text colour.
+* Opening the mobile menu reliably moves focus to its Close button: the menu becomes visible on its first frame instead of partway through the fade.
+* Menus are named Primary, Mobile and Footer for screen readers, the mobile menu no longer nests one navigation landmark inside another, and the header and footer are no longer wrapped twice.
+* Post cards have one link each: the title. On classic cards it covers the whole card, so the image still opens the post.
+* Single posts show an "Updated" date when a post was edited on a later day than it was published, and the previous/next links are named Posts.
 
 = 2.0.5 =
 * Fixed small lazy-loaded featured images stretching to 1500px tall in feed cards; small images now sit inside a frame that matches the other cards.

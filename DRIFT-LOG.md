@@ -50,3 +50,22 @@ against the v1 theme (run as `stanza-v1` with identical seeded content) at
     `columnStart`/`rowStart` but never outputs them on the front end; the
     single-post grid keeps the attributes for editor parity and ships 12 lines
     of CSS as the server-side fallback (counted in CSS-REPORT.md).
+
+## 2.0.6 accessibility pass
+
+15. **Focus rings use `accent-text`, not `brand-accent`.** Ember Orange on
+    white is about 2.3:1, under the 3:1 floor for focus indicators. Rings now
+    read `--wp--custom--focus` (accent-text: #8a5200 light, #ffbb55 dark), and
+    links get the same 2px ring instead of the browser default. The overlay
+    header, covers and the open drawer keep the bright accent.
+16. **Project labels use `accent-text`.** Small mono labels in the project
+    patterns were orange text on light surfaces (2.3:1).
+17. **Header and footer parts render as `<div>`.** The template-part wrapper
+    already supplies `<header>`/`<footer>`; the inner groups doubled the
+    landmark. The drawer's menu wrapper is a `<div>` too, so the inner core
+    Navigation (labelled Mobile) is the only navigation landmark there.
+18. **One link per post card.** Dates and featured images in feeds are no
+    longer links; on classic cards the title link covers the card.
+19. **Single posts show an "Updated" date** (Post Date bound to the modified
+    date, class `stanza-updated-date`) only when edited on a later day, and
+    the date no longer links to the post it sits on.

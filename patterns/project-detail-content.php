@@ -16,8 +16,8 @@ $stanza_link_cards = array(
 ?>
 <!-- wp:group {"backgroundColor":"surface","style":{"border":{"left":{"color":"var:preset|color|tag-sage","width":"4px","style":"solid"}},"spacing":{"padding":{"top":"var:preset|spacing|120","right":"var:preset|spacing|120","bottom":"var:preset|spacing|120","left":"var:preset|spacing|120"},"blockGap":"var:preset|spacing|40"}},"layout":{"type":"constrained","justifyContent":"left"}} -->
 <div class="wp-block-group has-surface-background-color has-background" style="border-left-color:var(--wp--preset--color--tag-sage);border-left-style:solid;border-left-width:4px;padding-top:var(--wp--preset--spacing--120);padding-right:var(--wp--preset--spacing--120);padding-bottom:var(--wp--preset--spacing--120);padding-left:var(--wp--preset--spacing--120)">
-	<!-- wp:paragraph {"textColor":"brand-accent","fontSize":"meta","fontFamily":"jetbrains-mono","style":{"typography":{"fontWeight":"700"}}} -->
-	<p class="has-brand-accent-color has-text-color has-jetbrains-mono-font-family has-meta-font-size" style="font-weight:700">About this project</p>
+	<!-- wp:paragraph {"textColor":"accent-text","fontSize":"meta","fontFamily":"jetbrains-mono","style":{"typography":{"fontWeight":"700"}}} -->
+	<p class="has-accent-text-color has-text-color has-jetbrains-mono-font-family has-meta-font-size" style="font-weight:700">About this project</p>
 	<!-- /wp:paragraph -->
 
 	<!-- wp:heading {"level":2,"fontSize":"heading-4"} -->
@@ -33,8 +33,8 @@ $stanza_link_cards = array(
 		<?php foreach ( $stanza_link_cards as $stanza_card ) : list( $stanza_eyebrow, $stanza_title, $stanza_body, $stanza_link ) = $stanza_card; ?>
 		<!-- wp:group {"className":"is-style-project-card","backgroundColor":"background","style":{"border":{"color":"var:preset|color|border","width":"1px","style":"solid","top":{"color":"var:preset|color|brand-accent","width":"4px","style":"solid"}},"spacing":{"padding":{"top":"var:preset|spacing|80","right":"var:preset|spacing|80","bottom":"var:preset|spacing|80","left":"var:preset|spacing|80"}}},"layout":{"type":"default"}} -->
 		<div class="wp-block-group is-style-project-card has-border-color has-background-background-color has-background" style="border-color:var(--wp--preset--color--border);border-style:solid;border-width:1px;border-top-color:var(--wp--preset--color--brand-accent);border-top-style:solid;border-top-width:4px;padding-top:var(--wp--preset--spacing--80);padding-right:var(--wp--preset--spacing--80);padding-bottom:var(--wp--preset--spacing--80);padding-left:var(--wp--preset--spacing--80)">
-			<!-- wp:paragraph {"textColor":"brand-accent","fontSize":"meta","fontFamily":"jetbrains-mono","style":{"typography":{"fontWeight":"700"}}} -->
-			<p class="has-brand-accent-color has-text-color has-jetbrains-mono-font-family has-meta-font-size" style="font-weight:700"><?php echo esc_html( $stanza_eyebrow ); ?></p>
+			<!-- wp:paragraph {"textColor":"accent-text","fontSize":"meta","fontFamily":"jetbrains-mono","style":{"typography":{"fontWeight":"700"}}} -->
+			<p class="has-accent-text-color has-text-color has-jetbrains-mono-font-family has-meta-font-size" style="font-weight:700"><?php echo esc_html( $stanza_eyebrow ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:heading {"level":3,"fontSize":"heading-4"} -->

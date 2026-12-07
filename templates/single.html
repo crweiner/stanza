@@ -24,7 +24,9 @@
 
 					<!-- wp:post-author-name {"isLink":true,"style":{"typography":{"fontSize":"1.1875rem","fontWeight":"700","lineHeight":"1.2"}}} /-->
 
-					<!-- wp:post-date {"isLink":true,"textColor":"secondary-text","fontSize":"meta"} /-->
+					<!-- wp:post-date {"textColor":"secondary-text","fontSize":"meta"} /-->
+
+					<!-- wp:post-date {"metadata":{"bindings":{"datetime":{"source":"core/post-data","args":{"field":"modified"}}}},"className":"stanza-updated-date","textColor":"secondary-text","fontSize":"meta"} /-->
 
 					<!-- wp:post-terms {"term":"category","fontSize":"meta","style":{"typography":{"fontWeight":"700"}}} /-->
 
@@ -40,8 +42,8 @@
 
 		<!-- wp:pattern {"slug":"stanza/subscribe-cta"} /-->
 
-		<!-- wp:group {"tagName":"nav","align":"wide","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
-		<nav class="wp-block-group alignwide">
+		<!-- wp:group {"tagName":"nav","ariaLabel":"Posts","align":"wide","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
+		<nav class="wp-block-group alignwide" aria-label="Posts">
 			<!-- wp:post-navigation-link {"type":"previous","label":"Previous","showTitle":true,"arrow":"arrow","style":{"typography":{"fontWeight":"700"}}} /-->
 
 			<!-- wp:post-navigation-link {"label":"Next","showTitle":true,"arrow":"arrow","style":{"typography":{"fontWeight":"700"}}} /-->

@@ -10,6 +10,23 @@
 	margin: 0;
 }
 
+/* One link per card: the title link stretches over the whole card, so the
+   image is clickable without a second tab stop. Category chips stay on top. */
+.wp-block-group.is-style-card-classic {
+	position: relative;
+}
+
+.wp-block-group.is-style-card-classic .wp-block-post-title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.wp-block-group.is-style-card-classic .wp-block-post-terms {
+	position: relative;
+	z-index: 1;
+}
+
 @media (max-width: 991px) {
 	.wp-block-group.is-style-card-classic {
 		grid-template-columns: 1fr;
