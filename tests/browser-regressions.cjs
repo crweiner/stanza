@@ -29,9 +29,10 @@ function replaceDrawer(html) {
   }
   assert.ok(end, 'The drawer has a closing wrapper');
   const markup = html.slice(start, end);
-  const content = markup.match(/<nav\b[^>]*class="stanza-nav-drawer__nav"[^>]*>([\s\S]*)<\/nav>/);
+  // The drawer wraps its menu in <nav> up to 2.0.5 and in <div> from 2.0.6 (the inner core Navigation is the landmark).
+  const content = markup.match(/<(nav|div)\b[^>]*class="stanza-nav-drawer__nav"[^>]*>([\s\S]*)<\/\1>\s*<\/div>\s*<\/div>\s*$/);
   assert.ok(content, 'The drawer preserves the public core Navigation markup');
-  const rendered = execFileSync('php', [path.join(__dirname, 'render-drawer.php'), path.join(root, 'blocks/nav-drawer/render.php')], { input: content[1], encoding: 'utf8' });
+  const rendered = execFileSync('php', [path.join(__dirname, 'render-drawer.php'), path.join(root, 'blocks/nav-drawer/render.php')], { input: content[2], encoding: 'utf8' });
   return html.slice(0, start) + rendered + html.slice(end);
 }
 

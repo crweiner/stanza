@@ -48,8 +48,8 @@ $stanza_overlay_id = wp_unique_id( 'stanza-nav-drawer-' );
 		>
 			<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"></path></svg>
 		</button>
-		<nav class="stanza-nav-drawer__nav" aria-label="<?php esc_attr_e( 'Mobile', 'stanza' ); ?>">
+		<div class="stanza-nav-drawer__nav">
 			<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- inner blocks. ?>
-		</nav>
+		</div>
 	</div>
 </div>

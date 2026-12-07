@@ -12,8 +12,8 @@
 ?>
 <!-- wp:group {"tagName":"section","style":{"border":{"top":{"color":"var:preset|color|border","width":"1px","style":"solid"}},"spacing":{"padding":{"top":"var:preset|spacing|120","bottom":"var:preset|spacing|200"},"blockGap":"var:preset|spacing|40"}},"layout":{"type":"constrained"}} -->
 <section class="wp-block-group" style="border-top-color:var(--wp--preset--color--border);border-top-style:solid;border-top-width:1px;padding-top:var(--wp--preset--spacing--120);padding-bottom:var(--wp--preset--spacing--200)">
-	<!-- wp:paragraph {"align":"wide","textColor":"brand-accent","fontSize":"meta","fontFamily":"jetbrains-mono","style":{"typography":{"fontWeight":"700"}}} -->
-	<p class="alignwide has-brand-accent-color has-text-color has-jetbrains-mono-font-family has-meta-font-size" style="font-weight:700">Project notes</p>
+	<!-- wp:paragraph {"align":"wide","textColor":"accent-text","fontSize":"meta","fontFamily":"jetbrains-mono","style":{"typography":{"fontWeight":"700"}}} -->
+	<p class="alignwide has-accent-text-color has-text-color has-jetbrains-mono-font-family has-meta-font-size" style="font-weight:700">Project notes</p>
 	<!-- /wp:paragraph -->
 
 	<!-- wp:heading {"level":2,"align":"wide","fontSize":"heading-2"} -->
@@ -34,7 +34,7 @@
 
 				<!-- wp:group {"textColor":"tertiary-text","fontSize":"meta","style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
 				<div class="wp-block-group has-tertiary-text-color has-text-color has-meta-font-size">
-					<!-- wp:post-date {"isLink":true} /-->
+					<!-- wp:post-date /-->
 					<!-- wp:post-terms {"term":"category"} /-->
 				</div>
 				<!-- /wp:group -->

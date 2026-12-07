@@ -20,7 +20,7 @@
 .stanza-nav-drawer__close:focus-visible,
 .stanza-nav-drawer__nav .wp-block-navigation-submenu__toggle:focus-visible,
 .stanza-nav-drawer__nav .wp-block-navigation-item__content:focus-visible {
-	outline: 2px solid var(--wp--preset--color--brand-accent);
+	outline: 2px solid var(--wp--custom--focus);
 	outline-offset: 2px;
 }
 
@@ -51,9 +51,15 @@
 	top: var(--wp-admin--admin-bar--height, 32px);
 }
 
+/* Visibility flips to visible at once when opening, so the close button can
+   take focus on the first frame, and back to hidden only after the fade out. */
 @media (prefers-reduced-motion: no-preference) {
 	.stanza-nav-drawer__overlay {
-		transition: opacity 0.2s linear, visibility 0.2s linear;
+		transition: opacity 0.2s linear, visibility 0s linear 0.2s;
+	}
+
+	.stanza-nav-drawer__overlay.is-open {
+		transition: opacity 0.2s linear, visibility 0s linear 0s;
 	}
 }
 

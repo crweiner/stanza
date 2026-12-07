@@ -8,3 +8,5 @@ DRIFT-LOG.md export-ignore
 package.json export-ignore
 package-lock.json export-ignore
 tests/ export-ignore
+DESIGN.md export-ignore
+.impeccable/ export-ignore

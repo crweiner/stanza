@@ -221,6 +221,32 @@ function stanza_link_pages_args( $args ) {
 }
 add_filter( 'wp_link_pages_args', 'stanza_link_pages_args' );
 
+/**
+ * Show the single-post "Updated" date (the Post Date block with the
+ * stanza-updated-date class, bound to the modified date) only when the post
+ * was edited on a later day than it was published, and label it.
+ *
+ * @param string   $block_content Rendered core/post-date block.
+ * @param array    $block         Parsed block.
+ * @param WP_Block $instance      Block instance, for the post context.
+ * @return string
+ */
+function stanza_updated_date( $block_content, $block, $instance ) {
+	if ( '' === $block_content || false === strpos( $block_content, 'stanza-updated-date' ) ) {
+		return $block_content;
+	}
+
+	$post_id = isset( $instance->context['postId'] ) ? (int) $instance->context['postId'] : get_the_ID();
+	if ( ! $post_id || get_the_modified_date( 'Y-m-d', $post_id ) <= get_the_date( 'Y-m-d', $post_id ) ) {
+		return '';
+	}
+
+	/* translators: label before a post's last-updated date. */
+	$label = esc_html__( 'Updated', 'stanza' );
+	return preg_replace( '/<time\b/', $label . ' <time', $block_content, 1 );
+}
+add_filter( 'render_block_core/post-date', 'stanza_updated_date', 10, 3 );
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Newsletter provider detection for the stanza/subscribe-form block.
 // ─────────────────────────────────────────────────────────────────────────────

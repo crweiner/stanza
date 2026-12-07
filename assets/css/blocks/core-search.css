@@ -4,7 +4,7 @@
 }
 
 .wp-block-search.is-style-pill .wp-block-search__inside-wrapper:focus-within {
-	outline: 2px solid var(--wp--preset--color--brand-accent);
+	outline: 2px solid var(--wp--custom--focus);
 	outline-offset: 2px;
 }
 
