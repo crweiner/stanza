@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T12:00:00Z",
+  "title": "Design System: Stanza",
+  "extensions": {
+    "colorMeta": {
+      "brand-accent": { "role": "primary", "displayName": "Ember Orange", "canonical": "#f49200" },
+      "accent-text": { "role": "primary", "displayName": "Ember Text", "canonical": "light-dark(#8a5200, #ffbb55)" },
+      "accent-hover": { "role": "primary", "displayName": "Burnt Ember", "canonical": "#d97f00" },
+      "background": { "role": "neutral", "displayName": "Canvas", "canonical": "light-dark(#ffffff, #15171a)" },
+      "foreground": { "role": "neutral", "displayName": "Ink Body", "canonical": "light-dark(#15171a, #ffffff)" },
+      "secondary-text": { "role": "neutral", "displayName": "Slate", "canonical": "light-dark(#394047, rgba(255,255,255,0.86))" },
+      "tertiary-text": { "role": "neutral", "displayName": "Whisper", "canonical": "light-dark(rgba(0,0,0,0.60), rgba(255,255,255,0.64))" },
+      "surface": { "role": "neutral", "displayName": "Mist", "canonical": "light-dark(#f1f3f4, rgba(255,255,255,0.06))" },
+      "border": { "role": "neutral", "displayName": "Hairline", "canonical": "light-dark(rgba(0,0,0,0.08), rgba(255,255,255,0.2))" }
+    },
+    "shadows": [
+      { "name": "card", "value": "0 1px 2px rgba(0,0,0,0.04), 0 6px 18px -8px rgba(0,0,0,0.16)", "purpose": "Opt-in resting elevation." },
+      { "name": "lift", "value": "0 4px 8px rgba(0,0,0,0.06), 0 14px 36px -12px rgba(0,0,0,0.22)", "purpose": "Hover and overlays." }
+    ],
+    "motion": [
+      { "name": "hover", "value": "opacity 0.2s linear", "purpose": "All hover feedback." },
+      { "name": "easing", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Drawer and state transitions." }
+    ],
+    "breakpoints": [
+      { "name": "drawer", "value": "768px" },
+      { "name": "article-grid", "value": "992px" }
+    ]
+  },
+  "components": [
+    { "name": "Primary Button", "kind": "button", "refersTo": "button-primary", "description": "The one call to action.", "html": "<a class=\"ds-btn\" href=\"#\">Subscribe</a>", "css": ".ds-btn{display:inline-block;background:#f49200;color:#15171a;border-radius:40px;padding:.5625rem 1.25rem;font:700 .9375rem/1.4 Manrope,sans-serif;text-decoration:none;white-space:nowrap}.ds-btn:hover{background:#d97f00}.ds-btn:focus-visible{outline:2px solid #8a5200;outline-offset:2px}" },
+    { "name": "Icon Button", "kind": "button", "refersTo": "icon-button", "description": "Search and colour-mode toggle.", "html": "<button class=\"ds-icon\" aria-label=\"Search\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" width=\"20\" height=\"20\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/></svg></button>", "css": ".ds-icon{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#15171a;cursor:pointer;transition:opacity .2s linear}.ds-icon:hover{opacity:.7}.ds-icon:focus-visible{outline:2px solid #8a5200;outline-offset:2px}" }
+  ],
+  "narrative": {
+    "northStar": "The Calm Canvas",
+    "keyCharacteristics": ["Weight 800 display type at fluid sizes up to 4.5rem, line-height 1.", "One accent (orange #f49200), mode-stable across light and dark.", "Light and dark mode through light-dark() palette values and color-scheme, never duplicated rules.", "Flat surfaces; shadows are opt-in for hover, menus and dialogs.", "Hover is signalled by opacity (0.7–0.8), 0.2s linear."],
+    "rules": [
+      { "name": "The One Accent Rule", "section": "colors", "body": "Orange is the only UI accent. It marks action (buttons), emphasis rules (quote and code borders) and focus. Tag colours never stand in for it." },
+      { "name": "The Mode-Stable Accent Rule", "section": "colors", "body": "Fill accents and tag colours do not change between light and dark mode; only the neutrals and Ember Text (darker on light, lighter on dark) shift." },
+      { "name": "The Heavy Heading Rule", "section": "typography", "body": "Every heading is weight 800." },
+      { "name": "The Fluid-Only Rule", "section": "typography", "body": "Type scales with clamp() through WordPress fluid presets; sizes never jump at a breakpoint." },
+      { "name": "The Spacing-Not-Lines Rule", "section": "elevation", "body": "Feed cards have no border, radius or shadow; whitespace separates them." }
+    ]
+  }
+}
