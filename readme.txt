@@ -28,7 +28,8 @@ Stanza is a minimal WordPress block theme for personal publishing. Version 2.0 e
 **Hooks and filters:**
 * `stanza_subscribe_form_html` — return provider markup to replace the subscribe form internals.
 * `stanza_mailpoet_form_id` — return a MailPoet form id to render in the subscribe slot.
-* Category links receive `stanza-category-{slug}` classes for the accent map.
+* `stanza_category_accents` — change the starter colors for category labels (category slug => palette slug).
+* Category links receive `stanza-category-{slug}` classes for custom CSS.
 * Query Loop blocks honor a `stanzaCategorySlug` query attribute (used by the project-posts pattern).
 * Multipage posts get `stanza-page-links` pagination markup via `wp_link_pages_args`.
 
@@ -52,9 +53,13 @@ Hook a newsletter provider: return markup from the `stanza_subscribe_form_html` 
 
 Select the Project card Group block and set its top Border color to any palette color — the accent bar is a regular border, no helper classes needed.
 
-= How do I add custom category accent colors safely? =
+= How do I change a category's color? =
 
-Add category accent rules in Additional CSS, a child theme, or a small site plugin instead of editing the installed parent theme files.
+Go to Appearance > Stanza. Pick a palette color or a custom color for any category, or reset it to its starter color. The label's text color is chosen for you so it stays readable.
+
+= How do I add my own named color? =
+
+In the Site Editor, go to Styles > Colors > Edit palette, add a color under Custom, name it, and save. It then appears in every list on Appearance > Stanza. Your colors are kept when the theme is updated.
 
 = Does Stanza provide syntax highlighting for code blocks? =
 

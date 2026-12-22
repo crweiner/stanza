@@ -40,8 +40,12 @@ function stanza_category_starter_accents() {
  * @return array[] Palette slug => array with 'name', 'slug' and 'color'.
  */
 function stanza_fixed_palette_colors() {
-	$colors = array();
-	foreach ( wp_get_global_settings( array( 'color', 'palette' ) ) as $palette ) {
+	$colors   = array();
+	$settings = wp_get_global_settings( array( 'color' ) );
+	if ( empty( $settings['defaultPalette'] ) ) {
+		unset( $settings['palette']['default'] );
+	}
+	foreach ( $settings['palette'] as $palette ) {
 		foreach ( (array) $palette as $color ) {
 			if ( isset( $color['slug'], $color['color'] ) && sanitize_hex_color( $color['color'] ) ) {
 				$colors[ $color['slug'] ] = $color;

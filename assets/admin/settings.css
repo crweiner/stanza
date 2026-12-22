@@ -1,0 +1,134 @@
+.stanza-settings {
+	max-width: 1000px;
+}
+
+.stanza-settings__search {
+	max-width: 320px;
+	margin: 16px 0;
+}
+
+.stanza-settings table {
+	width: 100%;
+	table-layout: fixed;
+	border-collapse: collapse;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+}
+
+.stanza-settings th,
+.stanza-settings td {
+	padding: 10px 12px;
+	text-align: left;
+	vertical-align: middle;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.stanza-settings tbody th {
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.stanza-settings__slug {
+	display: block;
+	color: #646970;
+	font-weight: 400;
+}
+
+.stanza-settings__choice {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+
+.stanza-settings__choice .components-base-control {
+	flex: 1;
+	min-width: 180px;
+}
+
+.stanza-settings__swatch {
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	cursor: pointer;
+	border: 1px solid #8c8f94;
+	border-radius: 50%;
+}
+
+.stanza-settings__swatch:focus-visible {
+	outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+	outline-offset: 2px;
+}
+
+.stanza-settings__preview {
+	font-family: var(--wp--preset--font-family--manrope, inherit);
+	font-size: 14px;
+	background: var(--wp--preset--color--background);
+}
+
+.stanza-settings__preview a {
+	max-width: 100%;
+	overflow-wrap: anywhere;
+}
+
+.stanza-settings__preview.is-light {
+	color-scheme: light;
+}
+
+.stanza-settings__preview.is-dark {
+	color-scheme: dark;
+}
+
+/* Previews are pictures of the label, not links. */
+.stanza-settings__preview a:hover {
+	text-decoration: none;
+}
+
+.stanza-settings__actions {
+	position: sticky;
+	bottom: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	padding: 12px 0;
+	background: #f0f0f1;
+}
+
+@media (min-width: 783px) {
+	.stanza-settings th:nth-child(2) {
+		width: 32%;
+	}
+
+	.stanza-settings td:last-child {
+		width: 90px;
+	}
+}
+
+@media (max-width: 782px) {
+	.stanza-settings thead {
+		position: absolute;
+		clip-path: inset(50%);
+	}
+
+	.stanza-settings tr {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		border-bottom: 1px solid #c3c4c7;
+	}
+
+	.stanza-settings th,
+	.stanza-settings td {
+		border: 0;
+	}
+
+	.stanza-settings tbody th,
+	.stanza-settings__color,
+	.stanza-settings__reset {
+		grid-column: 1 / -1;
+	}
+}
+
+.stanza-settings__help {
+	max-width: 70ch;
+	padding-left: 1.5em;
+	list-style: disc;
+}

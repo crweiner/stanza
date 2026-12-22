@@ -160,6 +160,10 @@ $check( 'clearing the saved color restores the starter', static function () use 
 	return $same( array( 200, 'var(--wp--preset--color--tag-mustard)', array() ), array( $save( $reading, null ), $accent( $reading ), get_term_meta( $reading->term_id, 'stanza_accent' ) ) );
 } );
 
+$check( 'WordPress stock colors, which the theme turns off, are not offered', static function () use ( $same ) {
+	return $same( array( false, true ), array( isset( stanza_fixed_palette_colors()['vivid-red'] ), isset( stanza_fixed_palette_colors()['tag-clay'] ) ) );
+} );
+
 // Link classes.
 $check( 'links identify their own category', static function () use ( $links, $class, $reading, $child, $greek, $same ) {
 	$got = $links();
