@@ -2,13 +2,20 @@
    Saves and then clears colors on the categories it uses.
 
    STANZA_TEST_BASE_URL=http://localhost:8896 STANZA_TEST_ADMIN=user:pass \
-   STANZA_TEST_EDITOR=user:pass node tests/settings-page.cjs */
+   STANZA_TEST_EDITOR=user:pass STANZA_TEST_LABEL_POST=8 node tests/settings-page.cjs
+
+   STANZA_TEST_LABEL_POST is a post in Reading whose content has a Post Terms
+   block, for checking the block editor. */
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 
 const base = process.env.STANZA_TEST_BASE_URL;
 if (!base || !['localhost', '127.0.0.1'].includes(new URL(base).hostname)) {
   throw new Error('Set STANZA_TEST_BASE_URL to a local site.');
+}
+const labelPost = process.env.STANZA_TEST_LABEL_POST;
+if (!labelPost) {
+  throw new Error('Set STANZA_TEST_LABEL_POST to a post whose content shows its categories.');
 }
 const url = path => new URL(path, base).href;
 const settings = url('/wp-admin/themes.php?page=stanza');
@@ -69,12 +76,10 @@ const checks = [
     await admin.goto(base);
     const label = admin.locator('.stanza-category-reading').first();
     assert.equal(await label.evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 238, 136)');
-    if (process.env.STANZA_TEST_LABEL_POST) {
-      await admin.goto(url(`/wp-admin/post.php?post=${process.env.STANZA_TEST_LABEL_POST}&action=edit`));
-      const inEditor = admin.frameLocator('iframe[name="editor-canvas"]').locator('.taxonomy-category a', { hasText: 'Reading' }).first();
-      await inEditor.waitFor({ timeout: 30000 });
-      assert.equal(await inEditor.evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 238, 136)', 'The editor matches the site');
-    }
+    await admin.goto(url(`/wp-admin/post.php?post=${labelPost}&action=edit`));
+    const inEditor = admin.frameLocator('iframe[name="editor-canvas"]').locator('.taxonomy-category a', { hasText: 'Reading' }).first();
+    await inEditor.waitFor({ timeout: 30000 });
+    assert.equal(await inEditor.evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 238, 136)', 'The editor matches the site');
   }],
   ['Reset all clears every saved color', async ({ admin }) => {
     await open(admin);
@@ -105,9 +110,11 @@ const checks = [
     await admin.route(/categories/, async route => { if (route.request().method() === 'POST') await held; await route.continue(); });
     await admin.getByRole('button', { name: 'Save changes' }).click();
     await choice(admin, 'Notes').selectOption('tag-clay');
+    await choice(admin, 'Reading').selectOption('tag-sage');
     release();
     await admin.locator('.components-notice__content', { hasText: 'Colors saved' }).waitFor();
     assert.equal(await choice(admin, 'Notes').inputValue(), 'tag-clay');
+    assert.equal(await choice(admin, 'Reading').inputValue(), 'tag-sage', 'A newer choice for the saved category');
     await admin.unroute(/categories/);
     await admin.getByRole('button', { name: 'Reset all to starter colors' }).click();
     await save(admin);
@@ -115,19 +122,30 @@ const checks = [
   ['the page explains how to add a named color, and links there', async ({ admin }) => {
     await open(admin);
     await admin.getByRole('link', { name: 'Manage categories' }).waitFor();
+    assert.match(await admin.locator('.stanza-settings__help').textContent(), /opaque/);
     await admin.getByRole('link', { name: 'Edit the palette' }).click();
     await admin.getByRole('button', { name: 'Add color' }).last().waitFor({ timeout: 30000 });
   }],
-  ['saving forgets a color that was deleted from the palette', async ({ admin }) => {
+  ['saving one category leaves another\'s unlisted color alone, and Reset clears it', async ({ admin }) => {
     const stored = value => admin.evaluate(async accent => {
       const [term] = await wp.apiFetch({ path: '/wp/v2/categories?slug=reading' });
       const data = accent && { meta: { stanza_accent: accent } };
       return (data ? await wp.apiFetch({ path: `/wp/v2/categories/${term.id}`, method: 'POST', data }) : term).meta.stanza_accent;
     }, value);
     await open(admin);
-    assert.equal(await stored('deleted-color'), 'deleted-color');
+    // The palette can lose a color for a while: deleted, or made semi-transparent.
+    await stored('unlisted-color');
     await open(admin);
     assert.equal(await choice(admin, 'Reading').inputValue(), '', 'The starter color is shown');
+    await choice(admin, 'Notes').selectOption('tag-clay');
+    await save(admin);
+    assert.equal(await stored(), 'unlisted-color');
+    await admin.getByRole('button', { name: 'Reset Reading' }).click();
+    await save(admin);
+    assert.equal(await stored(), '');
+    await stored('unlisted-color');
+    await open(admin);
+    await admin.getByRole('button', { name: 'Reset all to starter colors' }).click();
     await save(admin);
     assert.equal(await stored(), '');
   }],

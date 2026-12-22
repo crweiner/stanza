@@ -164,6 +164,50 @@ $check( 'WordPress stock colors, which the theme turns off, are not offered', st
 	return $same( array( false, true ), array( isset( stanza_fixed_palette_colors()['vivid-red'] ), isset( stanza_fixed_palette_colors()['tag-clay'] ) ) );
 } );
 
+// Palette colors added by the owner or a child theme.
+$with_palette = static function ( $colors, $test ) {
+	$add = static function ( $data ) use ( $colors ) {
+		return $data->update_with( array( 'version' => 3, 'settings' => array( 'color' => array( 'palette' => $colors ) ) ) );
+	};
+	add_filter( 'wp_theme_json_data_user', $add );
+	wp_clean_theme_json_cache();
+	try {
+		return $test();
+	} finally {
+		remove_filter( 'wp_theme_json_data_user', $add );
+		wp_clean_theme_json_cache();
+	}
+};
+foreach ( array( 'custom-color-1', 'accent2', 'Brand_Blue' ) as $slug ) {
+	$check( "an added palette color resolves to the variable WordPress prints: {$slug}", static function () use ( $with_palette, $save, $accent, $plain, $slug ) {
+		return $with_palette( array( array( 'slug' => $slug, 'name' => 'Added', 'color' => '#7fc8b8' ) ), static function () use ( $save, $accent, $plain, $slug ) {
+			$status = $save( $plain, $slug );
+			$css    = $accent( $plain );
+			$name   = preg_match( '/^var\((--[^)]+)\)$/D', $css, $m ) ? $m[1] : '';
+			return 200 === $status && $name && str_contains( wp_get_global_stylesheet( array( 'variables' ) ), "{$name}: #7fc8b8;" ) ? true : "status {$status}, {$css}";
+		} );
+	} );
+}
+$check( 'a saved color on a category without a starter reaches the site CSS', static function () use ( $save, $plain ) {
+	$save( $plain, '#1a2b3c' );
+	$handle = 'stanza-core-post-terms';
+	if ( ! wp_style_is( $handle, 'registered' ) ) {
+		wp_register_style( $handle, false );
+	}
+	stanza_category_accent_styles();
+	$css = implode( '', (array) wp_styles()->get_data( $handle, 'after' ) );
+	return str_contains( $css, "body a.stanza-term-{$plain->term_id}{--stanza-category-accent:#1a2b3c}" ) ? true : $css;
+} );
+$check( 'the starter filter accepts non-Latin category slugs', static function () use ( $same, $accent, $greek ) {
+	$add = static function ( $accents ) {
+		return $accents + array( 'ελληνικά-accent' => 'tag-plum' );
+	};
+	add_filter( 'stanza_category_accents', $add );
+	$got = $accent( $greek );
+	remove_filter( 'stanza_category_accents', $add );
+	return $same( 'var(--wp--preset--color--tag-plum)', $got );
+} );
+
 // Link classes.
 $check( 'links identify their own category', static function () use ( $links, $class, $reading, $child, $greek, $same ) {
 	$got = $links();

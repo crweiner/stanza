@@ -21,7 +21,7 @@ function stanza_category_starter_accents() {
 	 *
 	 * @param string[] $accents Category slug => theme.json palette slug.
 	 */
-	return apply_filters(
+	$accents = apply_filters(
 		'stanza_category_accents',
 		array(
 			'members'     => 'tag-clay',
@@ -31,13 +31,16 @@ function stanza_category_starter_accents() {
 			'notes'       => 'tag-plum',
 		)
 	);
+	// WordPress stores non-Latin slugs percent-encoded.
+	return array_combine( array_map( 'sanitize_title', array_keys( $accents ) ), $accents );
 }
 
 /**
  * Palette colors a label can use: those with one fixed value. Colors that
- * change between light and dark mode are left out, because labels do not.
+ * change between light and dark mode, or are semi-transparent, are left out.
  *
- * @return array[] Palette slug => array with 'name', 'slug' and 'color'.
+ * @return array[] Palette slug => array with 'name', 'slug', 'color' and 'css',
+ *                 the variable WordPress prints for it.
  */
 function stanza_fixed_palette_colors() {
 	$colors   = array();
@@ -47,7 +50,9 @@ function stanza_fixed_palette_colors() {
 	}
 	foreach ( $settings['palette'] as $palette ) {
 		foreach ( (array) $palette as $color ) {
-			if ( isset( $color['slug'], $color['color'] ) && sanitize_hex_color( $color['color'] ) ) {
+			if ( isset( $color['slug'], $color['color'] ) && preg_match( '/^[\w-]+$/D', $color['slug'] ) && sanitize_hex_color( $color['color'] ) ) {
+				$color['css'] = 'var(--wp--preset--color--' . _wp_to_kebab_case( $color['slug'] ) . ')';
+
 				$colors[ $color['slug'] ] = $color;
 			}
 		}
@@ -72,7 +77,7 @@ function stanza_category_accent( $term ) {
 	}
 	foreach ( array( $saved, isset( $starter[ $term->slug ] ) ? $starter[ $term->slug ] : '' ) as $slug ) {
 		if ( isset( $palette[ $slug ] ) ) {
-			return "var(--wp--preset--color--{$slug})";
+			return $palette[ $slug ]['css'];
 		}
 	}
 	return 'var(--wp--preset--color--brand-accent)';
@@ -96,7 +101,7 @@ function stanza_register_category_accent_meta() {
 			'show_in_rest'  => array(
 				'schema' => array(
 					'type'    => 'string',
-					'pattern' => '^(#[0-9a-f]{6}|[a-z0-9-]*)$',
+					'pattern' => '^(#[0-9a-f]{6}|[A-Za-z0-9_-]*)$',
 				),
 			),
 		)
@@ -164,10 +169,12 @@ function stanza_category_accent_styles() {
 
 	$css = '';
 	foreach ( array_column( $terms, null, 'term_id' ) as $id => $term ) {
+		// "body a" outranks a default set on `.taxonomy-category a` in custom CSS,
+		// but not a color set on `.taxonomy-category .stanza-category-{slug}`.
 		// The editor renders links itself, without this theme's classes.
 		$selector = is_admin()
-			? ':where(.taxonomy-category) a[href="' . esc_url_raw( get_term_link( $term ) ) . '"]'
-			: ".stanza-term-{$id}";
+			? 'body :where(.taxonomy-category) a[href="' . esc_url_raw( get_term_link( $term ) ) . '"]'
+			: "body a.stanza-term-{$id}";
 		$css     .= $selector . '{--stanza-category-accent:' . stanza_category_accent( $term ) . '}';
 	}
 	wp_add_inline_style( $handle, $css );

@@ -88,7 +88,7 @@ Category labels are filled pills. Each category has one color, which is the same
 
 Choose colors in **Appearance > Stanza**. Pick a palette color or a custom one for any category, or reset it to its starter color. Colors are saved on the category, so they survive a rename. Palette colors that change between light and dark mode are not offered.
 
-To add a named color to the lists, open **Site Editor > Styles > Colors > Edit palette**, add it under **Custom**, and save. The settings page links there. Saved colors and custom palette colors live in the database, so updating the theme does not change them.
+To add a named color to the lists, open **Site Editor > Styles > Colors > Edit palette**, add it under **Custom**, and save. It must be fully opaque. The settings page links there. Saved colors and custom palette colors live in the database, so updating the theme does not change them.
 
 Without a saved color, `members`, `reading`, `projects`, `photography`, and `notes` use their starter colors, and every other category uses the brand accent. A child theme or plugin can change the starters:
 

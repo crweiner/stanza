@@ -59,7 +59,7 @@ Go to Appearance > Stanza. Pick a palette color or a custom color for any catego
 
 = How do I add my own named color? =
 
-In the Site Editor, go to Styles > Colors > Edit palette, add a color under Custom, name it, and save. It then appears in every list on Appearance > Stanza. Your colors are kept when the theme is updated.
+In the Site Editor, go to Styles > Colors > Edit palette, add a color under Custom, name it, and save. It then appears in every list on Appearance > Stanza, as long as it is fully opaque. Your colors are kept when the theme is updated.
 
 = Does Stanza provide syntax highlighting for code blocks? =
 

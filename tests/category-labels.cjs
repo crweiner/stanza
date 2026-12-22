@@ -53,6 +53,16 @@ const checks = [
     assert.deepEqual(item.fill.slice(0, 3), starters.Photography);
     assertReadable(item);
   }],
+  ['a default color in custom CSS leaves categories with their own color alone', async page => {
+    await page.evaluate(() => document.head.insertAdjacentHTML('beforeend', '<style>.taxonomy-category a{--stanza-category-accent:#ff00ff}</style>'));
+    const items = await read(page);
+    const own = items.filter(item => ['Members', 'Reading', 'Projects', 'Photography', 'Notes'].includes(item.name));
+    assert.ok(own.length > 0, 'The page shows categories with their own color');
+    own.forEach(item => assert.deepEqual(item.fill.slice(0, 3), starters[item.name], item.name));
+    const rest = items.filter(item => ['Featured', 'Essays'].includes(item.name));
+    assert.ok(rest.length > 0, 'The page shows categories without their own color');
+    rest.forEach(item => assert.deepEqual(item.fill.slice(0, 3), [255, 0, 255], item.name));
+  }],
   ['hover and keyboard focus are visible', async page => {
     const link = page.locator(label).first();
     const style = () => link.evaluate(el => { const s = getComputedStyle(el); return { line: s.textDecorationLine, outline: s.outlineStyle, width: s.outlineWidth }; });

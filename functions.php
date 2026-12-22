@@ -14,8 +14,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
-require get_theme_file_path( 'inc/category-accents.php' );
-require get_theme_file_path( 'inc/admin-page.php' );
+require get_parent_theme_file_path( 'inc/category-accents.php' );
+require get_parent_theme_file_path( 'inc/admin-page.php' );
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Theme supports

@@ -25,7 +25,11 @@
 	}
 
 	function toCss( category, value ) {
-		return isCustom( value ) ? value : 'var(--wp--preset--color--' + resolve( category, value ) + ')';
+		if ( isCustom( value ) ) {
+			return value;
+		}
+		var color = palette[ resolve( category, value ) ];
+		return color ? color.css : 'var(--wp--preset--color--' + DEFAULT_ACCENT + ')';
 	}
 
 	function toHex( category, value ) {
@@ -40,7 +44,7 @@
 		return ( category.meta && category.meta.stanza_accent ) || '';
 	}
 
-	// A color deleted from the palette counts as no choice.
+	// A stored color the palette no longer offers shows as the starter color.
 	function savedValue( category ) {
 		var value = storedValue( category );
 		return isCustom( value ) || palette[ value ] ? value : '';
@@ -142,7 +146,7 @@
 				el( components.Button, {
 					variant: 'tertiary',
 					// Stays focusable, so resetting from the keyboard does not lose your place.
-					disabled: ! value,
+					disabled: ! props.canReset,
 					accessibleWhenDisabled: true,
 					/* translators: %s: category name. */
 					'aria-label': sprintf( __( 'Reset %s', 'stanza' ), category.name ),
@@ -182,9 +186,8 @@
 		}
 
 		function save() {
-			// Compared with the stored value, so saving also clears deleted colors.
 			var pending = categories.filter( function ( category ) {
-				return current( category ) !== storedValue( category );
+				return category.id in changes && changes[ category.id ] !== storedValue( category );
 			} );
 			var saved = {};
 			var failed = [];
@@ -196,7 +199,7 @@
 					return wp.apiFetch( {
 						path: '/wp/v2/categories/' + category.id,
 						method: 'POST',
-						data: { meta: { stanza_accent: current( category ) || null } },
+						data: { meta: { stanza_accent: changes[ category.id ] || null } },
 					} ).then( function ( response ) {
 						saved[ category.id ] = response.meta;
 					}, function ( error ) {
@@ -249,7 +252,7 @@
 			el( 'ul', { className: 'stanza-settings__help' },
 				el( 'li', null, __( 'For one category: choose “Custom color…” in its list, then use the round swatch to pick a color.', 'stanza' ) ),
 				el( 'li', null, wp.element.createInterpolateElement(
-					__( 'To reuse a color by name: <a>Edit the palette</a> in the Site Editor. Under Custom, add a color, name it and save, then reload this page. It will be in every list below.', 'stanza' ),
+					__( 'To reuse a color by name: <a>Edit the palette</a> in the Site Editor. Under Custom, add a color, name it and save, then reload this page. It will be in every list below, as long as it is fully opaque.', 'stanza' ),
 					{ a: el( 'a', { href: settings.paletteUrl } ) }
 				) ),
 				el( 'li', null, wp.element.createInterpolateElement(
@@ -281,6 +284,7 @@
 						key: category.id,
 						category: category,
 						value: current( category ),
+						canReset: !! ( category.id in changes ? changes[ category.id ] : storedValue( category ) ),
 						onChange: function ( value ) {
 							var next = Object.assign( {}, changes );
 							next[ category.id ] = value;
