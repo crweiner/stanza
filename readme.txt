@@ -3,7 +3,7 @@ Contributors: crweiner
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 2.0.6
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,6 +70,14 @@ No. Stanza styles the core Code block, but syntax highlighting, copy buttons, an
 Stanza does not include tracking or analytics. The color mode toggle stores a local browser preference in localStorage under the key `stanza-color-mode`; this value is not sent to the site owner or any third party by the theme.
 
 == Changelog ==
+
+= 2.1.0 =
+* New Appearance > Stanza page: choose a color for each category label, preview it on light and dark, and reset to the starter colors. Choices are kept when the theme is updated.
+* Category labels are now filled pills instead of outlines. Each category has one color in both light and dark mode, with white or dark text chosen so it is always readable. Existing sites will see their labels change.
+* Categories without their own color are now solid orange.
+* Child categories no longer take their parent's color, and colors now work with a custom category URL base or plain permalinks.
+* New `stanza_category_accents` filter for changing the starter colors. Colors set with `--stanza-category-accent` in Additional CSS still work, and override the settings page.
+* Now requires WordPress 7.2 and PHP 8.4. Sites on older versions will not be offered this update.
 
 = 2.0.6 =
 * Focus outlines on links, buttons, search, comments, the colour-mode toggle and the menu now meet 3:1 contrast in light mode; they stay bright orange on photos and in the open menu.
