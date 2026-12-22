@@ -14,6 +14,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
+require get_theme_file_path( 'inc/category-accents.php' );
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Theme supports
 // ─────────────────────────────────────────────────────────────────────────────
@@ -170,31 +172,6 @@ add_action( 'init', 'stanza_pattern_categories' );
 // Behavior filters ported from v1 (markup/data — not style). Class prefix
 // renamed st- → stanza-; the matching CSS lives in per-block files.
 // ─────────────────────────────────────────────────────────────────────────────
-
-/**
- * Add stanza-category-{slug} classes to category links so the per-term accent
- * map in assets/css/blocks/core-post-terms.css works with pretty and plain
- * permalinks alike.
- */
-function stanza_category_link_classes( $links ) {
-	foreach ( $links as &$link ) {
-		$slug = '';
-		if ( preg_match( '/category\/([^\/"]+)\//', $link, $m ) ) {
-			$slug = urldecode( $m[1] );
-		} elseif ( preg_match( '/[?&]cat=(\d+)/', $link, $m ) ) {
-			$term = get_term( (int) $m[1], 'category' );
-			if ( $term instanceof WP_Term ) {
-				$slug = $term->slug;
-			}
-		}
-		if ( '' !== $slug ) {
-			$class = sanitize_html_class( strtolower( $slug ) );
-			$link  = str_replace( '<a ', '<a class="stanza-category-' . esc_attr( $class ) . '" ', $link );
-		}
-	}
-	return $links;
-}
-add_filter( 'term_links-category', 'stanza_category_link_classes' );
 
 /**
  * Let a Query Loop filter by category slug via the block's "stanzaCategorySlug"
