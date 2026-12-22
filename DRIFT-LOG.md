@@ -69,3 +69,11 @@ against the v1 theme (run as `stanza-v1` with identical seeded content) at
 19. **Single posts show an "Updated" date** (Post Date bound to the modified
     date, class `stanza-updated-date`) only when edited on a later day, and
     the date no longer links to the post it sits on.
+
+## Category pills
+
+20. **Category labels are filled, not outlined.** Colored text with a tinted
+    border failed 4.5:1 in one mode for every tag color. The color is now the
+    fill, identical in both modes, with computed white or dark text.
+21. **The default category color is `brand-accent`, not `accent-text`.**
+    `accent-text` changes by mode, which a mode-stable fill cannot.

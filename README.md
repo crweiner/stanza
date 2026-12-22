@@ -84,9 +84,22 @@ Suggested meanings:
 
 ## Category Accents
 
-Stanza includes a small category accent map in `assets/css/blocks/core-post-terms.css`, keyed by category slug. The theme adds `stanza-category-{slug}` classes to rendered category links, so accents work whether the site uses pretty permalinks or plain `?cat=ID` category URLs.
+Category labels are filled pills. Each category has one color, which is the same in light and dark mode, and the text color is chosen automatically so it is always readable (at least 4.5:1).
 
-For update-safe custom category accents, add rules in **Site Editor > Styles > Additional CSS**, a child theme, or a small site plugin — never by editing the installed parent theme files:
+Choose colors in **Appearance > Stanza**. Pick a palette color or a custom one for any category, or reset it to its starter color. Colors are saved on the category, so they survive a rename. Palette colors that change between light and dark mode are not offered.
+
+To add a named color to the lists, open **Site Editor > Styles > Colors > Edit palette**, add it under **Custom**, and save. It must be fully opaque. The settings page links there. Saved colors and custom palette colors live in the database, so updating the theme does not change them.
+
+Without a saved color, `members`, `reading`, `projects`, `photography`, and `notes` use their starter colors, and every other category uses the brand accent. A child theme or plugin can change the starters:
+
+```php
+add_filter( 'stanza_category_accents', function ( $accents ) {
+	$accents['travel'] = 'tag-petrol'; // Category slug => palette slug.
+	return $accents;
+} );
+```
+
+The theme also adds a `stanza-category-{slug}` class to category links, so you can set a color with CSS in **Site Editor > Styles > Additional CSS**. CSS like this overrides the color chosen in **Appearance > Stanza**:
 
 ```css
 .taxonomy-category .stanza-category-new-slug {

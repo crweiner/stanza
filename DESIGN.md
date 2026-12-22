@@ -129,7 +129,7 @@ A neutral canvas that inverts between modes, plus one warm accent and five muted
 
 ### Primary
 - **Ember Orange** (brand-accent): button fills, the left rule on quotes, pullquotes and code blocks, the content-link underline, text selection, and focus outlines on always-dark surfaces. Its contrast against white is low (about 2.3:1), so it is a fill and decoration colour, not a text colour on light backgrounds.
-- **Ember Text** (accent-text): the accent wherever it must be read or seen against the canvas: category chips, small project labels and every focus ring (6.4:1 on white, 10.7:1 on the dark canvas). Surfaces that are always dark (the overlay header on imagery, covers, the open drawer) keep Ember Orange for focus.
+- **Ember Text** (accent-text): the accent wherever it must be read or seen against the canvas: small project labels and every focus ring (6.4:1 on white, 10.7:1 on the dark canvas). Surfaces that are always dark (the overlay header on imagery, covers, the open drawer) keep Ember Orange for focus.
 - **Burnt Ember** (accent-hover): the button fill on hover.
 - **Ink** (accent-ink): text on an orange fill, in both modes.
 
@@ -142,7 +142,7 @@ A neutral canvas that inverts between modes, plus one warm accent and five muted
 - **Hairline** (border): every 1px rule, outline buttons, separators.
 
 ### Tag accents
-**Clay, Mustard, Sage, Petrol, Plum**: one per tag, used for tag pills and per-tag details only. They are mode-stable and never used for UI chrome.
+**Clay, Mustard, Sage, Petrol, Plum**: starter fills for category pills, and per-category details only. The owner can assign them to any category in Appearance > Stanza. They are mode-stable and never used for UI chrome.
 
 ### Named Rules
 **The One Accent Rule.** Orange is the only UI accent. It marks action (buttons), emphasis rules (quote and code borders) and focus. Tag colours never stand in for it. Where orange has to meet a contrast floor on the canvas (text, focus rings) it uses the darker Ember Text shade.
@@ -198,6 +198,12 @@ Rectangular content, rounded controls. Buttons are fully rounded (40px), chips a
 - **Hover / Focus:** fill darkens to Burnt Ember; focus draws a 2px solid Ember Text outline offset 2px.
 - **Outline:** transparent with a 1px Hairline border and Ink Body text.
 - **Secondary:** Mist fill with Ink Body text.
+
+### Category pills
+- Solid fill in the category's color, chip radius (24px), no border. Default fill is Ember Orange.
+- One fill in both modes. Text is white or #15171a, worked out from the fill to reach 4.5:1 (pure black for the few mid-tones where neither does).
+- **Hover / Focus:** underline; focus adds the 2px Ember Text outline.
+- On parallax cards, labels stay white outlines over the image.
 
 ### Icon buttons
 - 48px circle, transparent, 20px stroked icon, hover opacity 0.7, 2px Ember Text focus outline. Used for search and the colour-mode toggle.
