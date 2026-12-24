@@ -77,3 +77,11 @@ against the v1 theme (run as `stanza-v1` with identical seeded content) at
     fill, identical in both modes, with computed white or dark text.
 21. **The default category color is `brand-accent`, not `accent-text`.**
     `accent-text` changes by mode, which a mode-stable fill cannot.
+
+## Plugin blocks after the content
+
+22. **Post Content sits in its own group on single posts.** Plugins can insert
+    blocks right after Post Content (Jetpack does this with Like and Sharing
+    Buttons). When Post Content was a direct child of the 12-column grid, those
+    blocks became grid items and landed in the empty columns 10-12. The group
+    now holds the column 4 / span 6 placement, so they stack below the text.

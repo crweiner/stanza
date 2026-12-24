@@ -1,0 +1,5 @@
+/* The theme supports both color schemes, but the Like iframe only a light one.
+   Browsers paint an opaque white backdrop behind an iframe when the two differ. */
+.wp-block-jetpack-like iframe {
+	color-scheme: light;
+}

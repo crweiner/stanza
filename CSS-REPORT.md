@@ -4,7 +4,7 @@ Every selector shipped outside `theme.json`, per the build contract
 (`blueprint/02-css-disposition.md`). Everything else in the theme is theme.json
 presets/styles, block supports carried in markup, or block style variations.
 
-**Totals: 923 non-blank lines across 15 files** (36 of which are the
+**Totals: 928 non-blank lines across 16 files** (36 of which are the
 explicit `:focus-visible`/`:focus-within` accent rings on every custom
 interactive control — the handoff's "visible focus everywhere" floor) (WPCS one-declaration-per-line
 formatting, selectors and braces included), vs **2,544 lines in v1** — a 76%
@@ -47,6 +47,7 @@ always-dark/imagery surfaces (per `blueprint/04-color-modes.md`).
 | core-post-title.css | 6 | Title-link hover opacity (v1's hover signal). |
 | core-loginout.css | 27 | Outline-button look for the Log in link + overlay-header white variant. |
 | core-paragraph.css | 10 | `is-style-kicker` accent pill label. |
+| jetpack-like.css | 5 | `color-scheme: light` on the Jetpack Like iframe. The theme supports both schemes and the widget only light, so browsers would paint an opaque white box behind it in dark mode. No theme.json equivalent. |
 
 ## Custom block stylesheets (rung 3, shipped via block.json)
 
