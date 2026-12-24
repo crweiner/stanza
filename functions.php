@@ -69,6 +69,7 @@ function stanza_block_styles() {
 	stanza_block_style_sheet( 'core/post-featured-image', 'assets/css/blocks/core-post-featured-image.css' );
 	stanza_block_style_sheet( 'core/loginout', 'assets/css/blocks/core-loginout.css' );
 	stanza_block_style_sheet( 'core/paragraph', 'assets/css/blocks/core-paragraph.css' );
+	stanza_block_style_sheet( 'jetpack/like', 'assets/css/blocks/jetpack-like.css' );
 }
 add_action( 'init', 'stanza_block_styles' );
 
