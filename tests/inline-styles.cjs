@@ -100,6 +100,17 @@ const shared = [
     const hairline = await token(frame, 'border');
     cells.filter(item => parseFloat(item.borders[1])).forEach(item => assert.equal(item.line, hairline, item.where));
   }],
+  ['a custom border does not change the text color', async frame => {
+    const color = async selector => { const [item] = await read(frame, selector); assert.ok(item, selector); return item.color; };
+    const text = await token(frame, 'secondary-text');
+    const foreground = await token(frame, 'foreground');
+    assert.equal(await color('.wp-block-group.bordered p'), text, 'group');
+    assert.equal(await color('table.has-border-color td'), text, 'table');
+    assert.equal(await color('.wp-block-quote.bordered p'), foreground, 'quote');
+    assert.equal(await color('.wp-block-button:not(.is-style-outline) .has-border-color'), '21,23,26,255', 'button');
+    assert.equal(await color('.is-style-outline .has-border-color'), foreground, 'outline button');
+    assert.equal(await color('p.has-border-color.has-text-color'), await token(frame, 'border'), 'text set to the border color');
+  }],
 ];
 
 (async () => {

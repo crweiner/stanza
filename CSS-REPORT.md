@@ -23,6 +23,12 @@ All `assets/css/blocks/*` files load on demand via `wp_enqueue_block_style()`
 breakpoints, intrinsic icon/control sizes, and white-alpha tints on
 always-dark/imagery surfaces (per `blueprint/04-color-modes.md`).
 
+The theme.json `styles.css` string holds element rules with no theme.json
+equivalent: inline code, `kbd`/`samp`, and a correction for `.has-border-color`.
+WordPress puts that class on every block with a custom border color, and the
+palette color with the slug `border` generates a text color rule for the same
+class name. The slug stays, because saved content refers to it.
+
 ## style.css — 89 lines (rung 4, each reported)
 
 | Selector | Why CSS |

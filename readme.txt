@@ -78,6 +78,7 @@ Stanza does not include tracking or analytics. The color mode toggle stores a lo
 * Quote credits use the small, quiet style the theme intended, matching pullquotes.
 * Tables use thin hairline borders instead of heavy text-colored ones. Tables with their own border settings keep them.
 * Striped tables and the Calendar block are readable in dark mode.
+* Giving a block a custom border color no longer turns its text pale grey.
 
 = 2.1.1 =
 * Blocks that plugins add after the post content, such as the Jetpack Like button, now sit below the text on single posts instead of in the empty column beside it. If you have customized the Single Posts template in the Site Editor, reset it or make the same change there.
