@@ -140,6 +140,10 @@ function stanza_register_block_styles() {
 }
 add_action( 'init', 'stanza_register_block_styles' );
 
+// `[stanza_year]` in a paragraph becomes the current year, in the site's
+// timezone. Not a shortcode: WordPress does not run those in template parts.
+add_filter( 'render_block_core/paragraph', fn( $html ) => str_replace( '[stanza_year]', wp_date( 'Y' ), $html ) );
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Custom blocks (build-less; block.json + render.php + Interactivity API).
 // ─────────────────────────────────────────────────────────────────────────────

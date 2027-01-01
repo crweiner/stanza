@@ -3,7 +3,7 @@ Contributors: crweiner
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 2.1.3
+Stable tag: 2.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,6 +70,9 @@ No. Stanza styles the core Code block, but syntax highlighting, copy buttons, an
 Stanza does not include tracking or analytics. The color mode toggle stores a local browser preference in localStorage under the key `stanza-color-mode`; this value is not sent to the site owner or any third party by the theme.
 
 == Changelog ==
+
+= 2.1.4 =
+* The footer's copyright year updates itself. If you have customized the footer, type `[stanza_year]` where the year should go.
 
 = 2.1.3 =
 * New 404 page: a short explanation, search, and your three newest posts. If you have customized the 404 template, your version stays until you reset it.
