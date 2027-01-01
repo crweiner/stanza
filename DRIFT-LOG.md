@@ -85,3 +85,8 @@ against the v1 theme (run as `stanza-v1` with identical seeded content) at
     Buttons). When Post Content was a direct child of the 12-column grid, those
     blocks became grid items and landed in the empty columns 10-12. The group
     now holds the column 4 / span 6 placement, so they stack below the text.
+
+## 404 page
+
+23. **The 404 page lists recent posts.** It opens like the style guide (kicker,
+    display title, lead text), then offers search and the three newest posts.

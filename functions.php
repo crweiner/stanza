@@ -125,6 +125,13 @@ function stanza_register_block_styles() {
 		'label' => __( 'Kicker', 'stanza' ),
 	) );
 
+	// Secondary button: colors are in theme.json, but WordPress only outputs
+	// them for a registered style. Core registers "outline" itself.
+	register_block_style( 'core/button', array(
+		'name'  => 'secondary',
+		'label' => __( 'Secondary', 'stanza' ),
+	) );
+
 	// Search: pill input + embedded button.
 	register_block_style( 'core/search', array(
 		'name'  => 'pill',
@@ -132,9 +139,6 @@ function stanza_register_block_styles() {
 	) );
 }
 add_action( 'init', 'stanza_register_block_styles' );
-
-// NOTE: button "outline" and "secondary" variations are defined in theme.json
-// (styles.blocks.core/button.variations) — no CSS, no registration needed here.
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Custom blocks (build-less; block.json + render.php + Interactivity API).

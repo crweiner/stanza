@@ -74,5 +74,7 @@ class name. The slug stays, because saved content refers to it.
 ## Block style variations registered (CSS lives in the files above)
 
 `core/group`: `card-classic`, `project-card` · `core/paragraph`: `kicker` ·
-`core/search`: `pill`. Button `outline`/`secondary` variations are pure
-theme.json (`styles.blocks.core/button.variations`) — zero CSS.
+`core/search`: `pill` · `core/button`: `secondary`. Button `outline` (registered
+by core) and `secondary` take their colors from theme.json
+(`styles.blocks.core/button.variations`) — zero CSS. WordPress ignores a
+theme.json variation whose style is not registered.
