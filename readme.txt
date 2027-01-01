@@ -3,7 +3,7 @@ Contributors: crweiner
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 2.1.1
+Stable tag: 2.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,6 +70,14 @@ No. Stanza styles the core Code block, but syntax highlighting, copy buttons, an
 Stanza does not include tracking or analytics. The color mode toggle stores a local browser preference in localStorage under the key `stanza-color-mode`; this value is not sent to the site owner or any third party by the theme.
 
 == Changelog ==
+
+= 2.1.2 =
+* Inline code now looks the same everywhere: in bulleted and numbered lists in the editor, and in headings, captions, table headers, quote credits, details, verse, comments, and bold or linked text. Before, only code directly inside a paragraph, list item or table cell was styled, and the editor's lists and tables missed it.
+* Inline code in buttons, kickers and colored text takes the color of the text around it, so it stays readable in dark mode.
+* Keyboard keys, sample output and preformatted text use the theme's code font.
+* Quote credits use the small, quiet style the theme intended, matching pullquotes.
+* Tables use thin hairline borders instead of heavy text-colored ones. Tables with their own border settings keep them.
+* Striped tables and the Calendar block are readable in dark mode.
 
 = 2.1.1 =
 * Blocks that plugins add after the post content, such as the Jetpack Like button, now sit below the text on single posts instead of in the empty column beside it. If you have customized the Single Posts template in the Site Editor, reset it or make the same change there.

@@ -1,0 +1,9 @@
+/* WordPress sets its own citation size and color on `.wp-block-quote cite`,
+   which outranks the values in theme.json. */
+blockquote.wp-block-quote cite {
+	font-size: var(--wp--preset--font-size--meta);
+}
+
+blockquote.wp-block-quote:not(.has-text-color) cite {
+	color: var(--wp--preset--color--tertiary-text);
+}

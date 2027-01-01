@@ -246,7 +246,7 @@
 		}
 	},
 	"styles": {
-		"css": ":root{color-scheme:light dark;scrollbar-gutter:stable}::selection{background:var(--wp--preset--color--brand-accent);color:var(--wp--custom--accent-ink)}a{text-decoration-thickness:.08em;text-underline-offset:.18em}h1,h2,h3{text-wrap:balance}pre{overflow-x:auto;max-width:100%}",
+		"css": ":root{color-scheme:light dark;scrollbar-gutter:stable}::selection{background:var(--wp--preset--color--brand-accent);color:var(--wp--custom--accent-ink)}a{text-decoration-thickness:.08em;text-underline-offset:.18em}h1,h2,h3{text-wrap:balance}pre{overflow-x:auto;max-width:100%}code,kbd,samp{font-family:var(--wp--preset--font-family--jetbrains-mono)}kbd,samp{font-size:.88em}code:not(:where(pre:not(.wp-block-verse) *)){padding:.1em .35em;font-size:.88em;color:var(--wp--preset--color--foreground);background:color-mix(in srgb,var(--wp--preset--color--brand-accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--wp--preset--color--brand-accent) 28%,transparent);border-radius:4px}:where(.has-text-color,.has-inline-color,.is-style-kicker,.wp-element-button,.wp-block-cover) code{color:inherit}",
 		"color": {
 			"background": "var:preset|color|background",
 			"text": "var:preset|color|foreground"
@@ -477,6 +477,11 @@
 							"fontStyle": "normal"
 						}
 					}
+				}
+			},
+			"core/preformatted": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|jetbrains-mono"
 				}
 			},
 			"core/code": {

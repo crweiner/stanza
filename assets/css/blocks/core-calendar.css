@@ -1,0 +1,12 @@
+/* WordPress's calendar uses fixed light-mode colors, unreadable in dark mode. */
+.wp-block-calendar table:not(.has-text-color) {
+	color: var(--wp--preset--color--secondary-text);
+}
+
+.wp-block-calendar table:not(.has-text-color) :is(th, td) {
+	border-color: var(--wp--preset--color--border);
+}
+
+.wp-block-calendar table:not(.has-background) th {
+	background: var(--wp--preset--color--surface);
+}

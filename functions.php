@@ -63,6 +63,9 @@ function stanza_block_styles() {
 	stanza_block_style_sheet( 'core/post-terms', 'assets/css/blocks/core-post-terms.css' );
 	stanza_block_style_sheet( 'core/group', 'assets/css/blocks/core-group.css' );
 	stanza_block_style_sheet( 'core/post-content', 'assets/css/blocks/core-post-content.css' );
+	stanza_block_style_sheet( 'core/calendar', 'assets/css/blocks/core-calendar.css' );
+	stanza_block_style_sheet( 'core/quote', 'assets/css/blocks/core-quote.css' );
+	stanza_block_style_sheet( 'core/table', 'assets/css/blocks/core-table.css' );
 	stanza_block_style_sheet( 'core/search', 'assets/css/blocks/core-search.css' );
 	stanza_block_style_sheet( 'core/post-comments-form', 'assets/css/blocks/core-post-comments-form.css' );
 	stanza_block_style_sheet( 'core/post-title', 'assets/css/blocks/core-post-title.css' );
