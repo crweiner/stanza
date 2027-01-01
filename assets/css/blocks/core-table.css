@@ -1,0 +1,18 @@
+/* Hairlines instead of WordPress's text-colored lines, unless the table sets
+   its own border. */
+.wp-block-table:not(.is-style-stripes) table:not(.has-border-color, [style*="border"]) :where(thead, tfoot, th, td) {
+	border-color: var(--wp--preset--color--border);
+}
+
+.wp-block-table table:not(.has-border-color, [style*="border"]) :where(thead, tfoot) {
+	border-width: 0;
+}
+
+/* WordPress's stripe is a fixed light grey, unreadable in dark mode. */
+.wp-block-table.is-style-stripes tbody tr:nth-child(odd) {
+	background-color: var(--wp--preset--color--surface);
+}
+
+.wp-block-table.is-style-stripes {
+	border-bottom-color: var(--wp--preset--color--border);
+}
