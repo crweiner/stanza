@@ -3,7 +3,7 @@ Contributors: crweiner
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 2.1.4
+Stable tag: 2.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,6 +53,10 @@ Hook a newsletter provider: return markup from the `stanza_subscribe_form_html` 
 
 Select the Project card Group block and set its top Border color to any palette color — the accent bar is a regular border, no helper classes needed.
 
+= How do I post notes or books? =
+
+For notes, add posts to a category with the slug `notes`. Titles are optional. For books, create a category with the slug `reading` and the subcategories `reading-now`, `up-next` and `finished`, then add a post to one of them and fill in Book details in the post editor. Appearance > Stanza can keep either off the homepage and out of Jetpack newsletters.
+
 = How do I change a category's color? =
 
 Go to Appearance > Stanza. Pick a palette color or a custom color for any category, or reset it to its starter color. The label's text color is chosen for you so it stays readable.
@@ -70,6 +74,13 @@ No. Stanza styles the core Code block, but syntax highlighting, copy buttons, an
 Stanza does not include tracking or analytics. The color mode toggle stores a local browser preference in localStorage under the key `stanza-color-mode`; this value is not sent to the site owner or any third party by the theme.
 
 == Changelog ==
+
+= 2.2.0 =
+* Notes: posts in a category with the slug `notes` get a compact layout and do not need a title. The category page shows whole notes, grouped by day.
+* Reading: a category with the slug `reading` becomes a page of books, by status: `reading-now`, `up-next` and `finished`. The post editor has a Book details panel for format and link.
+* Appearance > Stanza can keep Notes and Reading off the homepage and out of the main feed, and out of Jetpack newsletters. All four switches are off by default.
+* Existing sites with a category called `notes` or `reading` will see its page change, and posts in `notes` use the new layout.
+* The header fits the narrowest phones, and long site titles break instead of pushing the menu off the screen.
 
 = 2.1.4 =
 * The footer's copyright year updates itself. If you have customized the footer, type `[stanza_year]` where the year should go.

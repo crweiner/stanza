@@ -556,6 +556,8 @@
 		}
 	},
 	"customTemplates": [
+		{ "name": "single-note", "title": "Note", "postTypes": [ "post" ] },
+		{ "name": "single-book", "title": "Book", "postTypes": [ "post" ] },
 		{ "name": "page-style-guide", "title": "Style Guide", "postTypes": [ "page" ] },
 		{ "name": "projects", "title": "Projects Index", "postTypes": [ "page" ] },
 		{ "name": "project-detail", "title": "Project Detail", "postTypes": [ "page" ] },

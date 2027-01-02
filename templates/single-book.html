@@ -1,0 +1,31 @@
+<!-- wp:template-part {"slug":"header"} /-->
+
+<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"var(--wp--custom--header-spacing)","bottom":"var:preset|spacing|200"},"blockGap":"var:preset|spacing|160"}},"layout":{"type":"constrained","contentSize":"860px"}} -->
+<main class="wp-block-group" style="padding-top:var(--wp--custom--header-spacing);padding-bottom:var(--wp--preset--spacing--200)">
+	<!-- wp:group {"tagName":"article","className":"stanza-book","layout":{"type":"default"}} -->
+	<article class="wp-block-group stanza-book">
+		<!-- wp:post-featured-image /-->
+
+		<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
+		<div class="wp-block-group">
+			<!-- wp:post-terms {"term":"category","fontSize":"meta"} /-->
+
+			<!-- wp:post-title {"level":1,"fontSize":"heading-1"} /-->
+
+			<!-- wp:post-terms {"term":"post_tag","textColor":"tertiary-text","fontSize":"lead"} /-->
+
+			<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"stanza/book"}}},"className":"stanza-book-details","textColor":"secondary-text","fontSize":"meta"} -->
+			<p class="stanza-book-details has-secondary-text-color has-text-color has-meta-font-size"></p>
+			<!-- /wp:paragraph -->
+
+			<!-- wp:post-content {"layout":{"type":"default"}} /-->
+		</div>
+		<!-- /wp:group -->
+	</article>
+	<!-- /wp:group -->
+
+	<!-- wp:pattern {"slug":"stanza/comments"} /-->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer"} /-->

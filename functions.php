@@ -16,6 +16,9 @@ defined( 'ABSPATH' ) || exit;
 
 require get_parent_theme_file_path( 'inc/category-accents.php' );
 require get_parent_theme_file_path( 'inc/admin-page.php' );
+require get_parent_theme_file_path( 'inc/category-switches.php' );
+require get_parent_theme_file_path( 'inc/notes.php' );
+require get_parent_theme_file_path( 'inc/reading.php' );
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Theme supports

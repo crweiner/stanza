@@ -56,6 +56,25 @@
 	.wp-block-group.stanza-header-ctas {
 		display: none;
 	}
+
+	/* A long one-word site title breaks instead of pushing the menu off screen. */
+	.wp-block-group > .wp-block-site-title {
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+}
+
+/* The narrowest phones: close up the header row, and let the empty edge of the
+   menu button sit in the page margin. */
+@media (max-width: 359px) {
+	.wp-block-group:has(> .wp-block-site-title) {
+		gap: var(--wp--preset--spacing--20);
+	}
+
+	.wp-block-group:has(> .stanza-nav-drawer) {
+		gap: 0;
+		margin-right: -12px;
+	}
 }
 
 .wp-block-group.stanza-article-grid > .wp-block-post-title,
@@ -73,4 +92,61 @@
 
 .wp-block-comment-template .wp-block-group {
 	min-width: 0;
+}
+
+/* Notes: the date sits beside the note, and above it on small screens. */
+.wp-block-group.stanza-note {
+	display: grid;
+	grid-template-columns: 10rem minmax(0, 1fr);
+	gap: var(--wp--preset--spacing--40) var(--wp--preset--spacing--80);
+	align-items: baseline;
+}
+
+/* Later notes from the same day follow on, without a line. Overrides the
+   template's inline border and padding. */
+.wp-block-group.stanza-note:has(> .is-same-day) {
+	border-top: 0 !important;
+	padding-top: 0 !important;
+}
+
+@media (max-width: 767px) {
+	.wp-block-group.stanza-note {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* Books: cover beside the details. Covers keep their own proportions. */
+.wp-block-group.stanza-book {
+	--stanza-cover: 10rem;
+	display: flex;
+	gap: var(--wp--preset--spacing--80);
+	align-items: flex-start;
+}
+
+.wp-block-group.stanza-book.is-compact {
+	--stanza-cover: 4rem;
+	gap: var(--wp--preset--spacing--40);
+}
+
+.wp-block-group.stanza-book > .wp-block-post-featured-image {
+	flex: 0 0 var(--stanza-cover);
+	margin: 0;
+	padding: 0;
+	background: none;
+}
+
+.wp-block-group.stanza-book > .wp-block-group {
+	flex: 1;
+	min-width: 0;
+}
+
+.stanza-book-details:empty {
+	display: none;
+}
+
+@media (max-width: 599px) {
+	.wp-block-group.stanza-book:not(.is-compact) {
+		--stanza-cover: 6rem;
+		gap: var(--wp--preset--spacing--40);
+	}
 }

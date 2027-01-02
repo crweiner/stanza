@@ -42,7 +42,7 @@ const assertFill = async (page, name, color, message) => {
 const open = async page => { await page.goto(settings); await choice(page, 'Reading').waitFor(); };
 const save = async page => {
   await page.getByRole('button', { name: 'Save changes' }).click();
-  await page.locator('.components-notice__content', { hasText: 'Colors saved' }).waitFor();
+  await page.locator('.components-notice__content', { hasText: 'Changes saved' }).waitFor();
 };
 
 const checks = [
@@ -54,7 +54,7 @@ const checks = [
     await save(admin);
     await open(admin);
     assert.equal(await choice(admin, 'Reading').inputValue(), 'tag-sage');
-    await row(admin, 'Reading').getByRole('button', { name: 'Reset Reading' }).click();
+    await row(admin, 'Reading').getByRole('button', { name: 'Reset Reading', exact: true }).click();
     await assertFill(admin, 'Reading', 'rgb(176, 135, 31)');
     await save(admin);
     await open(admin);
@@ -100,7 +100,7 @@ const checks = [
     assert.match(await notice.textContent(), /Reading/);
     assert.equal(await choice(admin, 'Reading').inputValue(), 'tag-plum');
     await admin.unroute(/categories/);
-    await admin.getByRole('button', { name: 'Reset Reading' }).click();
+    await admin.getByRole('button', { name: 'Reset Reading', exact: true }).click();
   }],
   ['a color changed during a save is kept', async ({ admin }) => {
     await open(admin);
@@ -112,7 +112,7 @@ const checks = [
     await choice(admin, 'Notes').selectOption('tag-clay');
     await choice(admin, 'Reading').selectOption('tag-sage');
     release();
-    await admin.locator('.components-notice__content', { hasText: 'Colors saved' }).waitFor();
+    await admin.locator('.components-notice__content', { hasText: 'Changes saved' }).waitFor();
     assert.equal(await choice(admin, 'Notes').inputValue(), 'tag-clay');
     assert.equal(await choice(admin, 'Reading').inputValue(), 'tag-sage', 'A newer choice for the saved category');
     await admin.unroute(/categories/);
@@ -140,7 +140,7 @@ const checks = [
     await choice(admin, 'Notes').selectOption('tag-clay');
     await save(admin);
     assert.equal(await stored(), 'unlisted-color');
-    await admin.getByRole('button', { name: 'Reset Reading' }).click();
+    await admin.getByRole('button', { name: 'Reset Reading', exact: true }).click();
     await save(admin);
     assert.equal(await stored(), '');
     await stored('unlisted-color');
@@ -171,15 +171,15 @@ const checks = [
     await reach(choice(admin, 'Reading'));
     await admin.keyboard.type('Petrol');
     assert.equal(await choice(admin, 'Reading').inputValue(), 'tag-petrol');
-    await reach(admin.getByRole('button', { name: 'Reset Reading' }));
+    await reach(admin.getByRole('button', { name: 'Reset Reading', exact: true }));
     await press('Enter');
     assert.equal(await choice(admin, 'Reading').inputValue(), '');
     assert.equal(await admin.evaluate(() => document.activeElement.getAttribute('aria-label')), 'Reset Reading', 'Focus stays put after a reset');
     await choice(admin, 'Reading').selectOption('tag-petrol');
     await reach(admin.getByRole('button', { name: 'Save changes' }));
     await press('Enter');
-    await admin.locator('.components-notice__content', { hasText: 'Colors saved' }).waitFor();
-    await admin.getByRole('button', { name: 'Reset Reading' }).click();
+    await admin.locator('.components-notice__content', { hasText: 'Changes saved' }).waitFor();
+    await admin.getByRole('button', { name: 'Reset Reading', exact: true }).click();
     await save(admin);
   }],
   ['the page fits a phone', async ({ admin }) => {

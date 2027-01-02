@@ -107,7 +107,7 @@ $class  = static function ( $term ) {
 };
 
 // Resolution order.
-foreach ( array( 'members' => 'tag-clay', 'reading' => 'tag-mustard', 'projects' => 'tag-sage', 'photography' => 'tag-petrol', 'notes' => 'tag-plum', 'featured' => 'brand-accent', 'essays' => 'brand-accent' ) as $slug => $color ) {
+foreach ( array( 'members' => 'tag-clay', 'reading' => 'tag-mustard', 'reading-now' => 'tag-mustard', 'up-next' => 'tag-mustard', 'finished' => 'tag-mustard', 'projects' => 'tag-sage', 'photography' => 'tag-petrol', 'notes' => 'tag-plum', 'featured' => 'brand-accent', 'essays' => 'brand-accent' ) as $slug => $color ) {
 	$check( "{$slug} starts as {$color}", static function () use ( $slug, $color, $same, $accent, $term ) {
 		return $same( "var(--wp--preset--color--{$color})", $accent( $term( ucfirst( $slug ), $slug ) ) );
 	} );
