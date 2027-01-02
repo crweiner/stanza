@@ -82,6 +82,16 @@ Suggested meanings:
 - Petrol: Photography, media, travel, or visual archives.
 - Plum: Notes, personal logs, or process writing.
 
+## Notes and Reading
+
+Both are ordinary posts, so they stay on the site if you change themes.
+
+**Notes:** posts in the category with the slug `notes` use the `Note` template, and the category page shows them whole in a stream. A note does not need a title: its first words are used in WP Admin and the browser tab.
+
+**Reading:** books are posts in a subcategory of the category with the slug `reading`. Create the subcategories `reading-now`, `up-next` and `finished`; the category page has a section for each. A book's title, cover, blurb and author are the post's title, featured image, content and tag. Set its format and link in the **Book details** panel in the post editor. They are saved as the custom fields `stanza_book_format` and `stanza_book_url`.
+
+**Appearance > Stanza** has two switches for each: keep the posts off the homepage and out of the main feed, and do not email them to Jetpack subscribers. Both are off by default.
+
 ## Category Accents
 
 Category labels are filled pills. Each category has one color, which is the same in light and dark mode, and the text color is chosen automatically so it is always readable (at least 4.5:1).
@@ -90,7 +100,7 @@ Choose colors in **Appearance > Stanza**. Pick a palette color or a custom one f
 
 To add a named color to the lists, open **Site Editor > Styles > Colors > Edit palette**, add it under **Custom**, and save. It must be fully opaque. The settings page links there. Saved colors and custom palette colors live in the database, so updating the theme does not change them.
 
-Without a saved color, `members`, `reading`, `projects`, `photography`, and `notes` use their starter colors, and every other category uses the brand accent. A child theme or plugin can change the starters:
+Without a saved color, `members`, `reading`, `projects`, `photography`, and `notes` use their starter colors (as do Reading's three status subcategories, which match it), and every other category uses the brand accent. A child theme or plugin can change the starters:
 
 ```php
 add_filter( 'stanza_category_accents', function ( $accents ) {

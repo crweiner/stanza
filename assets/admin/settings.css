@@ -132,3 +132,12 @@
 	padding-left: 1.5em;
 	list-style: disc;
 }
+
+.stanza-settings__section {
+	max-width: 70ch;
+	margin-top: 2.5em;
+}
+
+.stanza-settings__section .components-toggle-control {
+	margin-top: 1.25em;
+}

@@ -8,6 +8,22 @@
 	var decode = wp.htmlEntities.decodeEntities;
 
 	var DEFAULT_ACCENT = 'brand-accent';
+	var SECTIONS = [
+		{
+			slug: 'notes',
+			title: __( 'Notes', 'stanza' ),
+			text: __( 'Posts in the category with the slug “notes” get a compact layout and do not need a title.', 'stanza' ),
+			offHome: __( 'Keep notes off the homepage and out of the main feed', 'stanza' ),
+			noEmail: __( 'Don’t email notes to subscribers', 'stanza' ),
+		},
+		{
+			slug: 'reading',
+			title: __( 'Reading', 'stanza' ),
+			text: __( 'Books are posts in a subcategory of the category with the slug “reading”. The subcategories are Reading now (reading-now), Up next (up-next) and Finished (finished).', 'stanza' ),
+			offHome: __( 'Keep Reading posts off the homepage and out of the main feed', 'stanza' ),
+			noEmail: __( 'Don’t email Reading posts to subscribers', 'stanza' ),
+		},
+	];
 	var palette = {};
 	settings.palette.forEach( function ( color ) {
 		palette[ color.slug ] = color;
@@ -167,6 +183,9 @@
 		var search = searchState[ 0 ];
 		var noticeState = useState( null );
 		var setNotice = noticeState[ 1 ];
+		// Switches that differ from what is saved, by category ID and key.
+		var switchesState = useState( {} );
+		var switches = switchesState[ 0 ];
 		var busyState = useState( false );
 		var busy = busyState[ 0 ];
 
@@ -185,9 +204,32 @@
 			return category.id in changes ? changes[ category.id ] : savedValue( category );
 		}
 
+		function savedSwitch( category, key ) {
+			return !! ( category.meta && category.meta[ key ] );
+		}
+
+		function currentSwitch( category, key ) {
+			var id = category.id + key;
+			return id in switches ? switches[ id ] : savedSwitch( category, key );
+		}
+
+		// The settings to save for a category, or nothing.
+		function changedMeta( category ) {
+			var meta = {};
+			if ( category.id in changes && changes[ category.id ] !== storedValue( category ) ) {
+				meta.stanza_accent = changes[ category.id ] || null;
+			}
+			[ 'stanza_off_home', 'stanza_no_email' ].forEach( function ( key ) {
+				if ( currentSwitch( category, key ) !== savedSwitch( category, key ) ) {
+					meta[ key ] = currentSwitch( category, key );
+				}
+			} );
+			return meta;
+		}
+
 		function save() {
 			var pending = categories.filter( function ( category ) {
-				return category.id in changes && changes[ category.id ] !== storedValue( category );
+				return Object.keys( changedMeta( category ) ).length;
 			} );
 			var saved = {};
 			var failed = [];
@@ -199,7 +241,7 @@
 					return wp.apiFetch( {
 						path: '/wp/v2/categories/' + category.id,
 						method: 'POST',
-						data: { meta: { stanza_accent: changes[ category.id ] || null } },
+						data: { meta: changedMeta( category ) },
 					} ).then( function ( response ) {
 						saved[ category.id ] = response.meta;
 					}, function ( error ) {
@@ -220,11 +262,22 @@
 					} );
 					return left;
 				} );
+				switchesState[ 1 ]( function ( latest ) {
+					var left = Object.assign( {}, latest );
+					Object.keys( saved ).forEach( function ( id ) {
+						[ 'stanza_off_home', 'stanza_no_email' ].forEach( function ( key ) {
+							if ( left[ id + key ] === switches[ id + key ] ) {
+								delete left[ id + key ];
+							}
+						} );
+					} );
+					return left;
+				} );
 				setNotice( failed.length ? {
 					status: 'error',
 					text: sprintf(
 						/* translators: 1: category names. 2: error message. */
-						__( 'These colors were not saved: %1$s. %2$s', 'stanza' ),
+						__( 'These categories were not saved: %1$s. %2$s', 'stanza' ),
 						failed.map( function ( item ) {
 							return item.category.name;
 						} ).join( ', ' ),
@@ -232,7 +285,7 @@
 					),
 				} : {
 					status: 'success',
-					text: __( 'Colors saved. If your site uses a page cache, clear it to see them.', 'stanza' ),
+					text: __( 'Changes saved. If your site uses a page cache, clear it to see them.', 'stanza' ),
 				} );
 				busyState[ 1 ]( false );
 			} );
@@ -293,6 +346,36 @@
 					} );
 				} ) )
 			) : el( 'p', null, __( 'No categories found.', 'stanza' ) ),
+			SECTIONS.map( function ( section ) {
+				var category = categories.find( function ( item ) {
+					return item.slug === section.slug;
+				} );
+				function toggle( key, label, help ) {
+					return el( components.ToggleControl, {
+						label: label,
+						help: help,
+						__nextHasNoMarginBottom: true,
+						checked: currentSwitch( category, key ),
+						onChange: function ( value ) {
+							var next = Object.assign( {}, switches );
+							next[ category.id + key ] = value;
+							switchesState[ 1 ]( next );
+						},
+					} );
+				}
+				return el(
+					'div',
+					{ key: section.slug, className: 'stanza-settings__section' },
+					el( 'h2', null, section.title ),
+					el( 'p', null, section.text ),
+					category ? el(
+						wp.element.Fragment,
+						null,
+						toggle( 'stanza_off_home', section.offHome, __( 'They stay on their own page, which has its own feed.', 'stanza' ) ),
+						toggle( 'stanza_no_email', section.noEmail, __( 'For newsletters sent by Jetpack. Other newsletter plugins have their own settings.', 'stanza' ) )
+					) : el( 'p', null, __( 'Add that category to start using this.', 'stanza' ) )
+				);
+			} ),
 			el(
 				'div',
 				{ className: 'stanza-settings__actions' },

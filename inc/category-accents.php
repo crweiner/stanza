@@ -26,6 +26,9 @@ function stanza_category_starter_accents() {
 		array(
 			'members'     => 'tag-clay',
 			'reading'     => 'tag-mustard',
+			'reading-now' => 'tag-mustard',
+			'up-next'     => 'tag-mustard',
+			'finished'    => 'tag-mustard',
 			'projects'    => 'tag-sage',
 			'photography' => 'tag-petrol',
 			'notes'       => 'tag-plum',

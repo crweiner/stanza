@@ -1,9 +1,11 @@
 <?php
 /**
- * Appearance > Stanza: choose a color for each category label.
+ * Appearance > Stanza: choose a color for each category label, and
+ * switches for Notes and Reading.
  *
  * The screen reads and saves through the core categories REST API; see
- * stanza_register_category_accent_meta() for the stored value.
+ * stanza_register_category_accent_meta() and stanza_register_category_switches() for
+ * the stored values.
  *
  * @package Stanza
  */
